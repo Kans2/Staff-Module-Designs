@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Settings – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.logo-upload { width: 80px; height: 80px; border-radius: 20px; background: var(--surface); border: 2px dashed var(--divider); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--ink-3); cursor: pointer; }
+.branch-card { background: var(--card); border: 1px solid var(--divider); border-radius: var(--r-md); padding: 14px; margin-bottom: 10px; }
+.branch-title { font-size: 0.85rem; font-weight: 800; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.branch-addr { font-size: 0.7rem; color: var(--ink-3); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../settings/settings.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">General Info & Branches</span>
+    </div>
+
+    <div style="padding: 12px 16px 0; flex-shrink: 0;">
+        <div class="tab-bar">
+            <button class="tab-item active" onclick="switchTab('general', this)">General Info</button>
+            <button class="tab-item" onclick="switchTab('branches', this)">Branches</button>
+        </div>
+    </div>
+
+    <div class="scroll-area">
+        
+        <!-- GENERAL TAB -->
+        <div id="tab-general" class="view-enter">
+            <div class="card">
+                <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                    <div class="logo-upload"><i class="fa-solid fa-camera"></i></div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 0.8rem; font-weight: 800; color: var(--ink);">Hospital Logo</div>
+                        <div style="font-size: 0.65rem; color: var(--ink-3); margin-top: 4px;">Upload square image. PNG or JPG, max 2MB.</div>
+                        <button class="btn btn-sm btn-secondary" style="margin-top: 8px;" onclick="alert('Upload Dialog')">Upload</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Organization Name</label>
+                    <input class="form-input" type="text" value="Miracle Women & Children's Hospital">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Contact Email</label>
+                    <input class="form-input" type="email" value="contact@miraclehospital.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Primary Phone</label>
+                    <input class="form-input" type="tel" value="+91 44 2345 6789">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">GST Number</label>
+                    <input class="form-input" type="text" value="33AAAAA0000A1Z5">
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="alert('Settings Saved!')">Save Changes</button>
+            </div>
+        </div>
+
+        <!-- BRANCHES TAB -->
+        <div id="tab-branches" class="view-enter" style="display: none;">
+            <div class="section-head" style="margin-bottom: 12px;">
+                <span class="section-label">Hospital Locations</span>
+                <button class="btn btn-sm btn-primary" onclick="alert('Add Branch Form')"><i class="fa-solid fa-plus"></i> Add Branch</button>
+            </div>
+
+            <div class="branch-card">
+                <div class="branch-title">
+                    <div>Main Hospital (City Center) <span class="badge badge-green" style="margin-left: 6px;">HQ</span></div>
+                    <button class="btn btn-sm btn-secondary"><i class="fa-solid fa-pen"></i></button>
+                </div>
+                <div class="branch-addr">
+                    123 Healthcare Avenue, T. Nagar<br>
+                    Chennai, Tamil Nadu 600017<br>
+                    Ph: +91 44 2345 6789
+                </div>
+            </div>
+
+            <div class="branch-card">
+                <div class="branch-title">
+                    <div>North Wing Clinic</div>
+                    <button class="btn btn-sm btn-secondary"><i class="fa-solid fa-pen"></i></button>
+                </div>
+                <div class="branch-addr">
+                    45 Medical Road, Anna Nagar<br>
+                    Chennai, Tamil Nadu 600040<br>
+                    Ph: +91 44 9876 5432
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['general', 'branches'].forEach(tab => {
+            document.getElementById('tab-' + tab).style.display = tab === tabId ? 'block' : 'none';
+        });
+    }
+</script>
+</body>
+</html>

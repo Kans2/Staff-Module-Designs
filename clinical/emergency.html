@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.er-hero {
+    background:linear-gradient(135deg,#dc2626,#991b1b);
+    border-radius:var(--r-xl); padding:18px; color:#fff;
+    display:flex; align-items:center; gap:16px;
+    box-shadow:0 6px 24px rgba(220,38,38,0.35);
+}
+.er-hero-icon { font-size:2.2rem; }
+.er-hero-num  { font-size:3rem;font-weight:900;letter-spacing:-0.05em;line-height:1; }
+.er-hero-sub  { font-size:0.72rem;opacity:0.8;font-weight:600; }
+
+.er-card {
+    background:var(--card); border-radius:var(--r-xl); padding:16px;
+    border-left:4px solid transparent; box-shadow:var(--shadow-sm);
+    cursor:pointer; transition:var(--t);
+}
+.er-card:active { transform:scale(0.98); }
+.er-card.critical { border-left-color:var(--red); }
+.er-card.high    { border-left-color:var(--orange); }
+.er-card.medium  { border-left-color:var(--amber); }
+.er-card.low     { border-left-color:var(--teal); }
+
+.er-card-header { display:flex;align-items:center;gap:10px;margin-bottom:10px; }
+.er-avatar { width:42px;height:42px;border-radius:13px;color:#fff;font-weight:800;font-size:0.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.er-name   { font-size:0.88rem;font-weight:800;color:var(--ink); }
+.er-meta   { font-size:0.66rem;color:var(--ink-3);margin-top:2px; }
+.er-details-row { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+.er-detail { background:var(--surface);border-radius:9px;padding:9px 10px; }
+.er-detail-label { font-size:0.6rem;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.05em; }
+.er-detail-val   { font-size:0.82rem;font-weight:700;color:var(--ink);margin-top:2px; }
+.er-actions { display:flex;gap:8px;margin-top:10px; }
+
+/* New ER form sheet styles */
+.vitals-inline { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../dashboard/staff-dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Emergency (ER)</span>
+        <button class="top-bar-action primary" onclick="showNewER()"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+    <div style="padding:12px 16px 0;flex-shrink:0;">
+        <div class="filter-row">
+            <span class="filter-chip active" onclick="setFilter(this)">All Active</span>
+            <span class="filter-chip" onclick="setFilter(this)">Critical</span>
+            <span class="filter-chip" onclick="setFilter(this)">High</span>
+            <span class="filter-chip" onclick="setFilter(this)">Medium</span>
+            <span class="filter-chip" onclick="setFilter(this)">Discharged</span>
+        </div>
+    </div>
+
+    <div class="scroll-area">
+
+        <!-- Hero -->
+        <div class="er-hero view-enter">
+            <div class="er-hero-icon"><i class="fa-solid fa-truck-medical"></i></div>
+            <div>
+                <div class="er-hero-num">5</div>
+                <div class="er-hero-sub">Active ER visits right now</div>
+            </div>
+            <div style="margin-left:auto;text-align:right">
+                <div style="font-size:1.4rem;font-weight:900;">2</div>
+                <div style="font-size:0.68rem;opacity:0.8;font-weight:600;">Critical</div>
+            </div>
+        </div>
+
+        <!-- ER Cards -->
+        <div class="section-head"><span class="section-label">Active Visits</span></div>
+
+        <div class="er-card critical view-enter" style="animation-delay:0.06s" onclick="goTo('../clinical/er-detail.html?id=1')">
+            <div class="er-card-header">
+                <div class="er-avatar" style="background:var(--red);">JS</div>
+                <div style="flex:1">
+                    <div class="er-name">Jayanthi S.</div>
+                    <div class="er-meta">ER-2024-001 · Arrived 08:14 AM</div>
+                </div>
+                <span class="badge badge-red"><i class="fa-solid fa-circle" style="font-size:0.4rem"></i> Critical</span>
+            </div>
+            <div class="er-details-row">
+                <div class="er-detail">
+                    <div class="er-detail-label">Chief Complaint</div>
+                    <div class="er-detail-val">Chest Pain</div>
+                </div>
+                <div class="er-detail">
+                    <div class="er-detail-label">Attending Doctor</div>
+                    <div class="er-detail-val">Dr. Nair</div>
+                </div>
+                <div class="er-detail">
+                    <div class="er-detail-label">BP</div>
+                    <div class="er-detail-val" style="color:var(--red)">160/100</div>
+                </div>
+                <div class="er-detail">
+                    <div class="er-detail-label">O₂ Sat</div>
+                    <div class="er-detail-val" style="color:var(--red)">91%</div>
+                </div>
+            </div>
+            <div class="er-actions">
+                <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();addTreatment(1)"><i class="fa-solid fa-syringe"></i> Add Treatment</button>
+                <button class="btn btn-sm" style="background:var(--blue-bg);color:var(--blue)" onclick="event.stopPropagation();viewLabs(1)"><i class="fa-solid fa-flask"></i> Labs</button>
+                <button class="btn btn-sm" style="background:var(--amber-bg);color:var(--amber)" onclick="event.stopPropagation();generateBill(1)"><i class="fa-solid fa-receipt"></i> Bill</button>
+            </div>
+        </div>
+
+        <div class="er-card critical view-enter" style="animation-delay:0.1s" onclick="goTo('../clinical/er-detail.html?id=2')">
+            <div class="er-card-header">
+                <div class="er-avatar" style="background:#b91c1c;">MV</div>
+                <div style="flex:1">
+                    <div class="er-name">Meera V.</div>
+                    <div class="er-meta">ER-2024-002 · Arrived 09:02 AM</div>
+                </div>
+                <span class="badge badge-red"><i class="fa-solid fa-circle" style="font-size:0.4rem"></i> Critical</span>
+            </div>
+            <div class="er-details-row">
+                <div class="er-detail">
+                    <div class="er-detail-label">Chief Complaint</div>
+                    <div class="er-detail-val">Severe Bleeding</div>
+                </div>
+                <div class="er-detail">
+                    <div class="er-detail-label">Attending Doctor</div>
+                    <div class="er-detail-val">Dr. Priya K.</div>
+                </div>
+                <div class="er-detail">
+                    <div class="er-detail-label">HR</div>
+                    <div class="er-detail-val" style="color:var(--red)">122 bpm</div>
+                </div>
+                <div class="er-detail">
+                    <div class="er-detail-label">Temp</div>
+                    <div class="er-detail-val">38.2°C</div>
+                </div>
+            </div>
+            <div class="er-actions">
+                <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();addTreatment(2)"><i class="fa-solid fa-syringe"></i> Add Treatment</button>
+                <button class="btn btn-sm" style="background:var(--blue-bg);color:var(--blue)" onclick="event.stopPropagation();viewLabs(2)"><i class="fa-solid fa-flask"></i> Labs</button>
+            </div>
+        </div>
+
+        <div class="er-card high view-enter" style="animation-delay:0.14s" onclick="goTo('../clinical/er-detail.html?id=3')">
+            <div class="er-card-header">
+                <div class="er-avatar" style="background:var(--orange);">RT</div>
+                <div style="flex:1">
+                    <div class="er-name">Ravi T.</div>
+                    <div class="er-meta">ER-2024-003 · Arrived 09:45 AM</div>
+                </div>
+                <span class="badge badge-orange">High</span>
+            </div>
+            <div class="er-details-row">
+                <div class="er-detail">
+                    <div class="er-detail-label">Chief Complaint</div>
+                    <div class="er-detail-val">Head Injury</div>
+                </div>
+                <div class="er-detail">
+                    <div class="er-detail-label">Attending Doctor</div>
+                    <div class="er-detail-val">Dr. Nair</div>
+                </div>
+            </div>
+            <div class="er-actions">
+                <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation();addTreatment(3)"><i class="fa-solid fa-notes-medical"></i> Update Vitals</button>
+                <button class="btn btn-sm" style="background:var(--amber-bg);color:var(--amber)" onclick="event.stopPropagation();generateBill(3)"><i class="fa-solid fa-receipt"></i> Bill</button>
+            </div>
+        </div>
+
+        <div class="er-card medium view-enter" style="animation-delay:0.18s" onclick="goTo('../clinical/er-detail.html?id=4')">
+            <div class="er-card-header">
+                <div class="er-avatar" style="background:var(--amber);">PK</div>
+                <div style="flex:1">
+                    <div class="er-name">Padma K.</div>
+                    <div class="er-meta">ER-2024-004 · Arrived 10:15 AM</div>
+                </div>
+                <span class="badge badge-amber">Medium</span>
+            </div>
+            <div class="er-details-row">
+                <div class="er-detail"><div class="er-detail-label">Chief Complaint</div><div class="er-detail-val">Allergic Reaction</div></div>
+                <div class="er-detail"><div class="er-detail-label">Attending Doctor</div><div class="er-detail-val">Dr. Goharsha</div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FAB -->
+    <button class="fab" onclick="goTo('../clinical/new-er-patient.html')"><i class="fa-solid fa-plus"></i></button>
+
+    
+
+    <!-- Add Treatment Sheet -->
+    <div class="sheet-overlay" id="treatmentSheet" onclick="closeTreatmentSheet()">
+        <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title" id="treatmentSheetTitle">Add Treatment</div>
+            <div class="form-group">
+                <label class="form-label">Treatment Type</label>
+                <select class="form-input form-select">
+                    <option>Medication Administration</option>
+                    <option>Wound Dressing</option>
+                    <option>IV Setup</option>
+                    <option>Nebulization</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Details / Notes</label>
+                <input class="form-input" type="text" placeholder="e.g. Paracetamol IV 1g">
+            </div>
+            <button class="btn btn-primary btn-full" onclick="saveTreatment()">Add Treatment</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+function goTo(u){window.location.href=u;}
+function setFilter(el){document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function addTreatment(id){
+    document.getElementById('treatmentSheetTitle').innerText = 'Add Treatment - ER-2024-00' + id;
+    document.getElementById('treatmentSheet').classList.add('open');
+}
+function closeTreatmentSheet(){
+    document.getElementById('treatmentSheet').classList.remove('open');
+}
+function saveTreatment(){
+    closeTreatmentSheet();
+    alert('Treatment saved and billed successfully.');
+}
+function viewLabs(id){alert('View labs for visit #ER-2024-00'+id);}
+function generateBill(id){window.location.href='../billing/billing.html?er='+id;}
+</script>
+</body>
+</html>

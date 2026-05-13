@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointments – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.appt-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 0; border-bottom: 1px solid var(--divider);
+    cursor: pointer; transition: var(--t);
+}
+.appt-card:last-child { border-bottom: none; padding-bottom: 0; }
+.appt-card:first-child { padding-top: 0; }
+.time-col { text-align: center; min-width: 46px; flex-shrink: 0; }
+.time-h { font-size: 0.75rem; font-weight: 800; color: var(--green); }
+.time-ap { font-size: 0.6rem; color: var(--ink-3); }
+.appt-avatar-wrap { position: relative; flex-shrink: 0; }
+.appt-av { width: 42px; height: 42px; border-radius: 13px; object-fit: cover; background: var(--surface); }
+.tok-chip { position: absolute; bottom: -4px; right: -6px; background: var(--green); color: #fff; font-size: 0.52rem; font-weight: 800; padding: 1px 4px; border-radius: 5px; border: 1.5px solid var(--card); }
+.appt-info { flex: 1; min-width: 0; }
+.appt-name { font-size: 0.83rem; font-weight: 700; color: var(--ink); }
+.appt-meta { font-size: 0.66rem; color: var(--ink-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appt-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.icon-btn { width: 32px; height: 32px; border-radius: 9px; border: none; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; cursor: pointer; transition: var(--t); }
+.icon-btn:active { transform: scale(0.9); }
+
+/* Schedule sub-tab */
+.schedule-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--divider); }
+.schedule-row:last-child { border-bottom: none; }
+.slot-pill { background: var(--green-subtle); color: var(--green); font-size: 0.68rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; flex-shrink: 0; }
+.slot-pill.busy { background: var(--red-bg); color: var(--red); }
+.slot-pill.break { background: var(--amber-bg); color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../dashboard/staff-dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Appointments</span>
+        <a class="top-bar-action primary" href="register-walkin.html"><i class="fa-solid fa-plus"></i></a>
+    </div>
+
+    <div style="padding:12px 16px 0;display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+        <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="search-input" type="text" placeholder="Search patient, doctor…" id="apptSearch">
+        </div>
+        <div class="tab-bar">
+            <button class="tab-item active" onclick="switchTab('appts',this)">Appointments</button>
+            <button class="tab-item" onclick="switchTab('schedules',this)">Schedules</button>
+        </div>
+        <div class="filter-row" id="filterRow">
+            <span class="filter-chip active" onclick="setFilter(this,'All')">All Doctors</span>
+            <span class="filter-chip" onclick="setFilter(this,'Goharsha')">Dr. Goharsha</span>
+            <span class="filter-chip" onclick="setFilter(this,'Rajesh')">Dr. Rajesh</span>
+            <span class="filter-chip" onclick="setFilter(this,'Priya')">Dr. Priya K.</span>
+            <span class="filter-chip" onclick="setFilter(this,'Nair')">Dr. Nair</span>
+        </div>
+    </div>
+
+    <div class="scroll-area">
+        <!-- Appointments Tab -->
+        <div id="tab-appts">
+            <div class="section-head" style="margin-bottom:4px">
+                <span class="section-label">Today · 24 Appointments</span>
+                <span style="font-size:0.72rem;font-weight:700;color:var(--ink-3)">13 May 2026</span>
+            </div>
+            <div class="card">
+                <div class="appt-card" onclick="goTo('../appointments/appointment-detail.html?id=1')">
+                    <div class="time-col"><div class="time-h">09:00</div><div class="time-ap">AM</div></div>
+                    <div class="appt-avatar-wrap">
+                        <div class="appt-av" style="background:#7c3aed;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">RK</div>
+                        <span class="tok-chip">#8</span>
+                    </div>
+                    <div class="appt-info">
+                        <div class="appt-name">Ramya Krishnan</div>
+                        <div class="appt-meta">Follow-up · Dr. Goharsha · Pediatrics</div>
+                    </div>
+                    <span class="badge badge-green">Done</span>
+                </div>
+                <div class="appt-card" onclick="goTo('../appointments/appointment-detail.html?id=2')">
+                    <div class="time-col"><div class="time-h">09:30</div><div class="time-ap">AM</div></div>
+                    <div class="appt-avatar-wrap">
+                        <div class="appt-av" style="background:#2563eb;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">PM</div>
+                        <span class="tok-chip">#9</span>
+                    </div>
+                    <div class="appt-info">
+                        <div class="appt-name">Priya Mehta</div>
+                        <div class="appt-meta">New Visit · Dr. Rajesh · Neonatology</div>
+                    </div>
+                    <span class="badge badge-blue">In Queue</span>
+                </div>
+                <div class="appt-card" onclick="goTo('../appointments/appointment-detail.html?id=3')">
+                    <div class="time-col"><div class="time-h">10:00</div><div class="time-ap">AM</div></div>
+                    <div class="appt-avatar-wrap">
+                        <div class="appt-av" style="background:#d97706;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">AS</div>
+                        <span class="tok-chip">#10</span>
+                    </div>
+                    <div class="appt-info">
+                        <div class="appt-name">Ananya Sharma</div>
+                        <div class="appt-meta">Check-up · Dr. Goharsha · Pediatrics</div>
+                    </div>
+                    <span class="badge badge-amber">Waiting</span>
+                </div>
+                <div class="appt-card" onclick="goTo('../appointments/appointment-detail.html?id=4')">
+                    <div class="time-col"><div class="time-h">10:30</div><div class="time-ap">AM</div></div>
+                    <div class="appt-avatar-wrap">
+                        <div class="appt-av" style="background:#0d9488;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">LN</div>
+                    </div>
+                    <div class="appt-info">
+                        <div class="appt-name">Lakshmi Nair</div>
+                        <div class="appt-meta">Consultation · Dr. Priya K. · OB-GYN</div>
+                    </div>
+                    <div class="appt-actions">
+                        <button class="icon-btn" style="background:var(--green-subtle);color:var(--green)" onclick="event.stopPropagation();checkIn(4)" title="Check-in"><i class="fa-solid fa-user-check"></i></button>
+                        <button class="icon-btn" style="background:var(--red-bg);color:var(--red)" onclick="event.stopPropagation();cancelAppt(4)" title="Cancel"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="appt-card" onclick="goTo('../appointments/appointment-detail.html?id=5')">
+                    <div class="time-col"><div class="time-h">11:00</div><div class="time-ap">AM</div></div>
+                    <div class="appt-avatar-wrap">
+                        <div class="appt-av" style="background:#db2777;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">SK</div>
+                    </div>
+                    <div class="appt-info">
+                        <div class="appt-name">Sunitha K.</div>
+                        <div class="appt-meta">Walk-in · Dr. Goharsha · Pediatrics</div>
+                    </div>
+                    <div class="appt-actions">
+                        <button class="icon-btn" style="background:var(--green-subtle);color:var(--green)" onclick="event.stopPropagation();checkIn(5)"><i class="fa-solid fa-user-check"></i></button>
+                        <button class="icon-btn" style="background:var(--blue-bg);color:var(--blue)" onclick="event.stopPropagation();reschedule(5)"><i class="fa-solid fa-calendar-pen"></i></button>
+                    </div>
+                </div>
+                <div class="appt-card" onclick="goTo('../appointments/appointment-detail.html?id=6')">
+                    <div class="time-col"><div class="time-h">11:30</div><div class="time-ap">AM</div></div>
+                    <div class="appt-avatar-wrap">
+                        <div class="appt-av" style="background:#ea580c;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">VR</div>
+                    </div>
+                    <div class="appt-info">
+                        <div class="appt-name">Vani Rao</div>
+                        <div class="appt-meta">Follow-up · Dr. Nair · Emergency</div>
+                    </div>
+                    <div class="appt-actions">
+                        <button class="icon-btn" style="background:var(--green-subtle);color:var(--green)" onclick="event.stopPropagation();checkIn(6)"><i class="fa-solid fa-user-check"></i></button>
+                        <button class="icon-btn" style="background:var(--red-bg);color:var(--red)" onclick="event.stopPropagation();cancelAppt(6)"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedules Tab -->
+        <div id="tab-schedules" style="display:none">
+            <div class="section-head"><span class="section-label">Schedules · All Doctors</span></div>
+            <div class="card">
+                <div style="font-size:0.72rem;font-weight:800;color:var(--ink-2);padding-bottom:10px;border-bottom:1px solid var(--divider);margin-bottom:4px">Dr. Goharsha · Pediatrics</div>
+                <div class="schedule-row">
+                    <span class="slot-pill">09:00–10:00</span>
+                    <div style="flex:1;font-size:0.78rem;font-weight:600;color:var(--ink)">Morning OPD</div>
+                    <span class="badge badge-green">4 booked / 6 slots</span>
+                </div>
+                <div class="schedule-row">
+                    <span class="slot-pill break">10:00–10:30</span>
+                    <div style="flex:1;font-size:0.78rem;font-weight:600;color:var(--ink)">Break</div>
+                    <span class="badge badge-amber">Break</span>
+                </div>
+                <div class="schedule-row">
+                    <span class="slot-pill">10:30–13:00</span>
+                    <div style="flex:1;font-size:0.78rem;font-weight:600;color:var(--ink)">Morning OPD (cont.)</div>
+                    <span class="badge badge-blue">3 booked / 5 slots</span>
+                </div>
+            </div>
+            <div class="card">
+                <div style="font-size:0.72rem;font-weight:800;color:var(--ink-2);padding-bottom:10px;border-bottom:1px solid var(--divider);margin-bottom:4px">Dr. Priya K. · Obstetrics</div>
+                <div class="schedule-row">
+                    <span class="slot-pill busy">09:00–11:00</span>
+                    <div style="flex:1;font-size:0.78rem;font-weight:600;color:var(--ink)">Full OPD</div>
+                    <span class="badge badge-red">6/6 Full</span>
+                </div>
+                <div class="schedule-row">
+                    <span class="slot-pill">11:00–13:00</span>
+                    <div style="flex:1;font-size:0.78rem;font-weight:600;color:var(--ink)">Afternoon OPD</div>
+                    <span class="badge badge-green">2 booked / 4 slots</span>
+                </div>
+            </div>
+            <div class="section-head"><span class="section-label">Doctor Leaves</span></div>
+            <div class="card">
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+                    <div style="width:38px;height:38px;border-radius:12px;background:#d97706;color:#fff;font-weight:800;font-size:0.82rem;display:flex;align-items:center;justify-content:center;">KP</div>
+                    <div style="flex:1">
+                        <div style="font-size:0.82rem;font-weight:700;color:var(--ink)">Dr. Priya K.</div>
+                        <div style="font-size:0.66rem;color:var(--ink-3)">Leave: 15 May – 16 May 2026</div>
+                    </div>
+                    <span class="badge badge-amber">Approved</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB for walk-in -->
+    <a class="fab" href="register-walkin.html"><i class="fa-solid fa-person-walking-arrow-right"></i></a>
+
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item active" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+function goTo(url){window.location.href=url;}
+function switchTab(tab,btn){
+    document.querySelectorAll('.tab-item').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-appts').style.display=tab==='appts'?'':'none';
+    document.getElementById('tab-schedules').style.display=tab==='schedules'?'':'none';
+}
+function setFilter(el,f){document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function checkIn(id){alert('Patient checked in and token assigned!');}
+function cancelAppt(id){if(confirm('Cancel this appointment?'))alert('Appointment cancelled.');}
+function reschedule(id){alert('Open reschedule flow…');}
+</script>
+</body>
+</html>

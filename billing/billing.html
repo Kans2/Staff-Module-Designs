@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billing – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.billing-hero { background:linear-gradient(135deg,var(--amber) 0%,#b45309 100%); border-radius:var(--r-xl); padding:20px; color:#fff; }
+.billing-hero-row { display:flex;justify-content:space-between;align-items:flex-end; }
+.bh-label { font-size:0.7rem;font-weight:700;opacity:0.8;text-transform:uppercase;letter-spacing:0.08em; }
+.bh-num   { font-size:2.2rem;font-weight:900;letter-spacing:-0.04em; }
+.bh-divider { height:1px;background:rgba(255,255,255,0.2);margin:12px 0; }
+
+.bill-card { background:var(--card); border-radius:var(--r-xl); padding:16px; box-shadow:var(--shadow-sm); cursor:pointer; transition:var(--t); margin-bottom:10px; }
+.bill-card:active { transform:scale(0.98); }
+.bill-card-header { display:flex;align-items:center;gap:10px;margin-bottom:12px; }
+.bill-patient-av { width:40px;height:40px;border-radius:12px;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.bill-patient-name { font-size:0.85rem;font-weight:800;color:var(--ink); }
+.bill-patient-id   { font-size:0.64rem;color:var(--ink-3); }
+.bill-items { display:flex;flex-direction:column;gap:6px;background:var(--surface);border-radius:10px;padding:10px; }
+.bill-item { display:flex;justify-content:space-between;align-items:center; }
+.bill-item-name  { font-size:0.75rem;font-weight:600;color:var(--ink-2); }
+.bill-item-price { font-size:0.75rem;font-weight:700;color:var(--ink); }
+.bill-total-row  { display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--divider);margin-top:4px; }
+.bill-total-label { font-size:0.75rem;font-weight:800;color:var(--ink); }
+.bill-total-amt   { font-size:1rem;font-weight:900;color:var(--green); }
+.bill-footer { display:flex;gap:8px;margin-top:10px; }
+
+/* Bill form in sheet */
+.line-item-row { display:flex;gap:8px;align-items:center; }
+.line-item-row .form-input { font-size:0.8rem;padding:9px 10px; }
+.remove-btn { width:32px;height:32px;border-radius:8px;border:none;background:var(--red-bg);color:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.8rem; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../dashboard/staff-dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Billing</span>
+        <button class="top-bar-action primary" onclick="goTo('../billing/new-opd-bill.html')"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+    <div style="padding:12px 16px 0;flex-shrink:0;">
+        <div class="tab-bar">
+            <button class="tab-item active" onclick="switchTab('opd',this)">OPD</button>
+            <button class="tab-item" onclick="switchTab('er',this)">ER</button>
+            <button class="tab-item" onclick="switchTab('ip',this)">Inpatient</button>
+        </div>
+    </div>
+
+    <div class="scroll-area">
+        <!-- Revenue hero -->
+        <div class="billing-hero view-enter">
+            <div class="bh-label"><i class="fa-solid fa-chart-line"></i> Today's Revenue</div>
+            <div class="bh-num">₹ 18,450</div>
+            <div class="bh-divider"></div>
+            <div class="billing-hero-row">
+                <div><div class="bh-label">Collected</div><div style="font-size:1.1rem;font-weight:800">₹ 14,200</div></div>
+                <div style="text-align:right"><div class="bh-label">Pending</div><div style="font-size:1.1rem;font-weight:800">₹ 4,250</div></div>
+                <div style="text-align:right"><div class="bh-label">Bills Created</div><div style="font-size:1.1rem;font-weight:800">17</div></div>
+            </div>
+        </div>
+
+        <!-- OPD Bills Tab -->
+        <div id="tab-opd">
+            <div class="section-head"><span class="section-label">Pending OPD Bills</span></div>
+
+            <div class="bill-card view-enter" style="animation-delay:0.06s" onclick="goTo('bill-detail.html?id=1')">
+                <div class="bill-card-header">
+                    <div class="bill-patient-av" style="background:var(--green)">RK</div>
+                    <div style="flex:1">
+                        <div class="bill-patient-name">Ramya Krishnan</div>
+                        <div class="bill-patient-id">OPD-2024-0091 · Dr. Goharsha · Today 09:00 AM</div>
+                    </div>
+                    <span class="badge badge-amber">Pending</span>
+                </div>
+                <div class="bill-items">
+                    <div class="bill-item"><span class="bill-item-name">Consultation Fee</span><span class="bill-item-price">₹ 500</span></div>
+                    <div class="bill-item"><span class="bill-item-name">CBC Test</span><span class="bill-item-price">₹ 250</span></div>
+                    <div class="bill-item"><span class="bill-item-name">Amoxicillin (strip)</span><span class="bill-item-price">₹ 85</span></div>
+                    <div class="bill-total-row">
+                        <span class="bill-total-label">Total</span>
+                        <span class="bill-total-amt">₹ 835</span>
+                    </div>
+                </div>
+                <div class="bill-footer">
+                    <button class="btn btn-sm btn-primary" style="flex:1" onclick="event.stopPropagation();collectPayment(1)"><i class="fa-solid fa-indian-rupee-sign"></i> Collect Payment</button>
+                    <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();printBill(1)"><i class="fa-solid fa-print"></i></button>
+                    <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();downloadBill(1)"><i class="fa-solid fa-download"></i></button>
+                </div>
+            </div>
+
+            <div class="bill-card view-enter" style="animation-delay:0.1s" onclick="goTo('bill-detail.html?id=2')">
+                <div class="bill-card-header">
+                    <div class="bill-patient-av" style="background:#7c3aed">PM</div>
+                    <div style="flex:1">
+                        <div class="bill-patient-name">Priya Mehta</div>
+                        <div class="bill-patient-id">OPD-2024-0092 · Dr. Rajesh · Today 09:30 AM</div>
+                    </div>
+                    <span class="badge badge-amber">Pending</span>
+                </div>
+                <div class="bill-items">
+                    <div class="bill-item"><span class="bill-item-name">Consultation Fee</span><span class="bill-item-price">₹ 700</span></div>
+                    <div class="bill-item"><span class="bill-item-name">Ultrasound</span><span class="bill-item-price">₹ 1,200</span></div>
+                    <div class="bill-total-row">
+                        <span class="bill-total-label">Total</span>
+                        <span class="bill-total-amt">₹ 1,900</span>
+                    </div>
+                </div>
+                <div class="bill-footer">
+                    <button class="btn btn-sm btn-primary" style="flex:1" onclick="event.stopPropagation();collectPayment(2)"><i class="fa-solid fa-indian-rupee-sign"></i> Collect Payment</button>
+                    <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();printBill(2)"><i class="fa-solid fa-print"></i></button>
+                </div>
+            </div>
+
+            <div class="bill-card view-enter" style="animation-delay:0.14s">
+                <div class="bill-card-header">
+                    <div class="bill-patient-av" style="background:var(--teal)">AS</div>
+                    <div style="flex:1">
+                        <div class="bill-patient-name">Ananya Sharma</div>
+                        <div class="bill-patient-id">OPD-2024-0093 · Dr. Goharsha · Today 10:00 AM</div>
+                    </div>
+                    <span class="badge badge-green">Paid</span>
+                </div>
+                <div class="bill-items">
+                    <div class="bill-item"><span class="bill-item-name">Consultation Fee</span><span class="bill-item-price">₹ 500</span></div>
+                    <div class="bill-total-row">
+                        <span class="bill-total-label">Total</span>
+                        <span class="bill-total-amt">₹ 500</span>
+                    </div>
+                </div>
+                <div class="bill-footer">
+                    <button class="btn btn-sm btn-ghost" style="flex:1" onclick="printBill(3)"><i class="fa-solid fa-print"></i> Print Receipt</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-er" style="display:none">
+            <div class="section-head"><span class="section-label">ER Bills</span></div>
+            <div class="bill-card">
+                <div class="bill-card-header">
+                    <div class="bill-patient-av" style="background:var(--red)">JS</div>
+                    <div style="flex:1">
+                        <div class="bill-patient-name">Jayanthi S.</div>
+                        <div class="bill-patient-id">ER-2024-001 · Dr. Nair · Today 08:14 AM</div>
+                    </div>
+                    <span class="badge badge-amber">Ongoing</span>
+                </div>
+                <div class="bill-items">
+                    <div class="bill-item"><span class="bill-item-name">Emergency Consultation</span><span class="bill-item-price">₹ 1,500</span></div>
+                    <div class="bill-item"><span class="bill-item-name">ECG</span><span class="bill-item-price">₹ 400</span></div>
+                    <div class="bill-item"><span class="bill-item-name">IV Fluids</span><span class="bill-item-price">₹ 350</span></div>
+                    <div class="bill-total-row">
+                        <span class="bill-total-label">Running Total</span>
+                        <span class="bill-total-amt">₹ 2,250</span>
+                    </div>
+                </div>
+                <div class="bill-footer">
+                    <button class="btn btn-sm btn-secondary" style="flex:1" onclick="addLineItem()"><i class="fa-solid fa-plus"></i> Add Item</button>
+                    <button class="btn btn-sm btn-primary" onclick="finalizeBill()"><i class="fa-solid fa-check"></i> Finalize</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-ip" style="display:none">
+            <div class="section-head"><span class="section-label">Inpatient Billing</span></div>
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fa-solid fa-bed-pulse"></i></div>
+                <div class="empty-title">No active inpatients</div>
+                <div class="empty-sub">Inpatient billing will appear here once patients are admitted.</div>
+            </div>
+        </div>
+    </div>
+
+    <button class="fab" onclick="showNewBill()"><i class="fa-solid fa-plus"></i></button>
+
+    <!-- New Bill Sheet -->
+    <div class="sheet-overlay" id="newBillSheet" onclick="closeSheet()">
+        <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title">Create New OPD Bill</div>
+            <div class="form-group">
+                <label class="form-label">Patient</label>
+                <input class="form-input" type="text" placeholder="Search patient…">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Doctor</label>
+                <select class="form-input form-select">
+                    <option>Dr. Goharsha – Pediatrics</option>
+                    <option>Dr. Rajesh – Neonatology</option>
+                    <option>Dr. Priya K. – OB-GYN</option>
+                </select>
+            </div>
+            <div class="section-head" style="margin-bottom:8px"><span class="section-label" style="font-size:0.7rem">Line Items</span></div>
+            <div id="lineItems" style="display:flex;flex-direction:column;gap:8px">
+                <div class="line-item-row">
+                    <input class="form-input" type="text" placeholder="Item / Service" style="flex:2">
+                    <input class="form-input" type="number" placeholder="₹ Amount" style="flex:1">
+                    <button class="remove-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <button class="btn btn-ghost btn-sm btn-full" onclick="addLineItemSheet()" style="margin-top:4px"><i class="fa-solid fa-plus"></i> Add Item</button>
+            <div style="display:flex;gap:10px;margin-top:4px">
+                <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Cancel</button>
+                <button class="btn btn-primary" style="flex:1" onclick="createBill()"><i class="fa-solid fa-receipt"></i> Create Bill</button>
+            </div>
+        </div>
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item active" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+function goTo(u){window.location.href=u;}
+function switchTab(t,btn){
+    document.querySelectorAll('.tab-item').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+    ['opd','er','ip'].forEach(tab=>document.getElementById('tab-'+tab).style.display=tab===t?'':'none');
+}
+function collectPayment(id){
+    const methods=['UPI','Cash','Card'];
+    const m=methods[Math.floor(Math.random()*3)];
+    alert('Payment collected via '+m+'! Receipt generated.');
+}
+function printBill(id){alert('Printing bill…');}
+function downloadBill(id){alert('Bill downloaded as PDF.');}
+function addLineItem(){alert('Add a line item to ER bill.');}
+function finalizeBill(){alert('ER bill finalized. Collecting payment…');}
+</script>
+</body>
+</html>

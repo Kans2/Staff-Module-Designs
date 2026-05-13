@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Display – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* Big token hero */
+.token-hero {
+    background: linear-gradient(140deg, var(--green) 0%, #27874b 50%, #1a5c35 100%);
+    border-radius: var(--r-2xl);
+    padding: 28px 24px;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(26,107,58,0.35);
+}
+.token-hero::before { content:''; position:absolute; width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05);top:-80px;right:-60px; }
+.token-hero::after  { content:''; position:absolute; width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.05);bottom:-40px;left:-20px; }
+.now-label { font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;opacity:0.7;margin-bottom:8px; }
+.now-num   { font-size:6rem;font-weight:900;letter-spacing:-0.05em;line-height:1;position:relative;z-index:1; }
+.now-sub   { font-size:0.78rem;opacity:0.75;font-weight:600;margin-top:6px; }
+.now-doc   { background:rgba(255,255,255,0.15);border-radius:14px;padding:8px 16px;font-size:0.78rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-top:14px; }
+
+/* Next tokens row */
+.next-tokens-row { display: flex; gap: 10px; }
+.next-tok-card {
+    flex: 1; background:var(--card); border-radius:var(--r-lg); padding:14px 10px; text-align:center; box-shadow:var(--shadow-sm); border:1px solid var(--divider);
+}
+.ntc-num   { font-size:1.8rem;font-weight:900;letter-spacing:-0.04em;line-height:1; }
+.ntc-label { font-size:0.62rem;font-weight:700;color:var(--ink-3);margin-top:4px; }
+.ntc-doc   { font-size:0.6rem;font-weight:600;color:var(--ink-3);margin-top:2px; }
+
+/* Queue table */
+.queue-list { display:flex; flex-direction:column; gap:0; }
+.queue-row {
+    display:flex; align-items:center; gap:12px;
+    padding:12px 0; border-bottom:1px solid var(--divider);
+    cursor:pointer;
+}
+.queue-row:last-child { border-bottom:none; }
+.q-num { font-size:1.05rem;font-weight:900;color:var(--ink);min-width:32px; }
+.q-name { flex:1;font-size:0.82rem;font-weight:700;color:var(--ink); }
+.q-doc  { font-size:0.66rem;color:var(--ink-3); }
+.q-wait { font-size:0.68rem;font-weight:700;color:var(--ink-3);flex-shrink:0; }
+
+/* Control buttons */
+.control-row { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.ctrl-btn {
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:16px 10px; border-radius:var(--r-lg); border:none; cursor:pointer;
+    font-family:'Outfit',sans-serif; transition:var(--t); box-shadow:var(--shadow-sm);
+}
+.ctrl-btn:active { transform:scale(0.96); }
+.ctrl-label { font-size:0.72rem;font-weight:700; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../dashboard/staff-dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Token Queue</span>
+        <button class="top-bar-action" onclick="pushToTV()" title="Push to TV"><i class="fa-solid fa-display"></i></button>
+    </div>
+
+    <div class="scroll-area">
+
+        <!-- Hero token -->
+        <div class="token-hero view-enter">
+            <div class="now-label"><i class="fa-solid fa-circle-dot"></i> &nbsp;Now Serving</div>
+            <div class="now-num" id="currentToken">14</div>
+            <div class="now-sub">Token currently at counter</div>
+            <div class="now-doc"><i class="fa-solid fa-stethoscope"></i> Dr. Goharsha · Room 3</div>
+        </div>
+
+        <!-- Control buttons -->
+        <div class="control-row view-enter" style="animation-delay:0.06s">
+            <button class="ctrl-btn" style="background:var(--green);color:#fff" onclick="callNext()">
+                <i class="fa-solid fa-forward-step" style="font-size:1.3rem"></i>
+                <span class="ctrl-label">Call Next Token</span>
+            </button>
+            <button class="ctrl-btn" style="background:var(--card);" onclick="recallToken()">
+                <i class="fa-solid fa-rotate-left" style="font-size:1.3rem;color:var(--amber)"></i>
+                <span class="ctrl-label" style="color:var(--ink-2)">Recall Token</span>
+            </button>
+            <button class="ctrl-btn" style="background:var(--card);" onclick="skipToken()">
+                <i class="fa-solid fa-forward" style="font-size:1.3rem;color:var(--purple)"></i>
+                <span class="ctrl-label" style="color:var(--ink-2)">Skip Token</span>
+            </button>
+            <button class="ctrl-btn" style="background:var(--card);" onclick="pushToTV()">
+                <i class="fa-solid fa-display" style="font-size:1.3rem;color:var(--blue)"></i>
+                <span class="ctrl-label" style="color:var(--ink-2)">Push to TV</span>
+            </button>
+        </div>
+
+        <!-- Next in queue -->
+        <div class="section-head"><span class="section-label">Next Tokens</span></div>
+        <div class="next-tokens-row view-enter" style="animation-delay:0.1s">
+            <div class="next-tok-card">
+                <div class="ntc-num" style="color:var(--green)">#15</div>
+                <div class="ntc-label">Up Next</div>
+                <div class="ntc-doc">Dr. Goharsha</div>
+            </div>
+            <div class="next-tok-card">
+                <div class="ntc-num" style="color:var(--blue)">#16</div>
+                <div class="ntc-label">After Next</div>
+                <div class="ntc-doc">Dr. Rajesh</div>
+            </div>
+            <div class="next-tok-card">
+                <div class="ntc-num" style="color:var(--purple)">#17</div>
+                <div class="ntc-label">3rd in Queue</div>
+                <div class="ntc-doc">Dr. Goharsha</div>
+            </div>
+        </div>
+
+        <!-- All doctor queues -->
+        <div class="section-head"><span class="section-label">All Doctor Queues</span></div>
+
+        <!-- Queue by doctor -->
+        <div class="card view-enter" style="animation-delay:0.14s">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                <div style="width:32px;height:32px;border-radius:10px;background:var(--green);color:#fff;font-weight:800;font-size:0.75rem;display:flex;align-items:center;justify-content:center;">SG</div>
+                <div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--ink)">Dr. Goharsha</div>
+                    <div style="font-size:0.64rem;color:var(--ink-3)">Pediatrics · Room 3</div>
+                </div>
+                <span class="badge badge-green" style="margin-left:auto">Serving #14</span>
+            </div>
+            <div class="queue-list">
+                <div class="queue-row">
+                    <span class="q-num" style="color:var(--green)">#14</span>
+                    <div><div class="q-name">Ramya Krishnan</div><div class="q-doc">Follow-up</div></div>
+                    <span class="badge badge-green">In Room</span>
+                </div>
+                <div class="queue-row">
+                    <span class="q-num">#15</span>
+                    <div><div class="q-name">Ananya Sharma</div><div class="q-doc">Check-up</div></div>
+                    <span class="q-wait">~5 min</span>
+                </div>
+                <div class="queue-row">
+                    <span class="q-num">#17</span>
+                    <div><div class="q-name">Sunitha K.</div><div class="q-doc">Walk-in</div></div>
+                    <span class="q-wait">~18 min</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card view-enter" style="animation-delay:0.18s">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                <div style="width:32px;height:32px;border-radius:10px;background:#7c3aed;color:#fff;font-weight:800;font-size:0.75rem;display:flex;align-items:center;justify-content:center;">MR</div>
+                <div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--ink)">Dr. Rajesh</div>
+                    <div style="font-size:0.64rem;color:var(--ink-3)">Neonatology · Room 1</div>
+                </div>
+                <span class="badge badge-blue" style="margin-left:auto">Serving #9</span>
+            </div>
+            <div class="queue-list">
+                <div class="queue-row">
+                    <span class="q-num" style="color:var(--purple)">#9</span>
+                    <div><div class="q-name">Priya Mehta</div><div class="q-doc">New Visit</div></div>
+                    <span class="badge badge-blue">In Room</span>
+                </div>
+                <div class="queue-row">
+                    <span class="q-num">#16</span>
+                    <div><div class="q-name">Meena Das</div><div class="q-doc">Consultation</div></div>
+                    <span class="q-wait">~12 min</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+let current=14;
+function callNext(){
+    current++;
+    document.getElementById('currentToken').textContent=current;
+    const t=document.createElement('div');
+    t.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 20px;border-radius:12px;font-weight:800;font-size:0.85rem;z-index:300;';
+    t.textContent='🔔 Token #'+current+' called!';
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),2500);
+}
+function recallToken(){
+    const t=document.createElement('div');
+    t.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--amber);color:#fff;padding:10px 20px;border-radius:12px;font-weight:800;font-size:0.85rem;z-index:300;';
+    t.textContent='🔁 Token #'+current+' recalled!';
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),2500);
+}
+function skipToken(){if(confirm('Skip token #'+current+'?')){callNext();}}
+function pushToTV(){alert('Token display pushed to TV board successfully!');}
+</script>
+</body>
+</html>

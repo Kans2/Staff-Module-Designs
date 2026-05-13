@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Templates – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* Templates Specific */
+.template-card {
+    background: var(--card); border-radius: var(--r-md); padding: 14px;
+    border: 1px solid var(--divider); margin-bottom: 10px; display: flex; align-items: center; gap: 12px;
+}
+.tpl-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.tpl-info { flex: 1; }
+.tpl-title { font-size: 0.85rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+.tpl-meta { font-size: 0.65rem; color: var(--ink-3); }
+.tpl-actions { display: flex; gap: 6px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="top-bar">
+        <a class="back-btn" href="../settings/settings.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Document Templates</span>
+        <button class="top-bar-action primary" onclick="showTemplateSheet('Create New Template')"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+    <!-- Filters -->
+    <div style="padding: 12px 16px 0; flex-shrink: 0;">
+        <div class="filter-row">
+            <span class="filter-chip active" onclick="setFilter(this)">All</span>
+            <span class="filter-chip" onclick="setFilter(this)">Consultation</span>
+            <span class="filter-chip" onclick="setFilter(this)">Prescription</span>
+            <span class="filter-chip" onclick="setFilter(this)">Certificates</span>
+            <span class="filter-chip" onclick="setFilter(this)">Discharge Summaries</span>
+        </div>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area">
+        
+        <div class="section-head" style="margin-bottom: 8px;">
+            <span class="section-label">Consultation Templates</span>
+        </div>
+        
+        <div class="template-card">
+            <div class="tpl-icon" style="background:var(--blue-bg); color:var(--blue);"><i class="fa-solid fa-stethoscope"></i></div>
+            <div class="tpl-info">
+                <div class="tpl-title">Pediatric Viral Fever</div>
+                <div class="tpl-meta">Used by: Dr. Goharsha</div>
+            </div>
+            <div class="tpl-actions">
+                <button class="btn btn-sm btn-secondary" onclick="showTemplateSheet('Edit Template')"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-sm" style="background:var(--red-bg); color:var(--red);" onclick="deleteTemplate()"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+
+        <div class="template-card">
+            <div class="tpl-icon" style="background:var(--blue-bg); color:var(--blue);"><i class="fa-solid fa-stethoscope"></i></div>
+            <div class="tpl-info">
+                <div class="tpl-title">General Pregnancy Checkup</div>
+                <div class="tpl-meta">Used by: Dr. Priya K.</div>
+            </div>
+            <div class="tpl-actions">
+                <button class="btn btn-sm btn-secondary" onclick="showTemplateSheet('Edit Template')"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-sm" style="background:var(--red-bg); color:var(--red);" onclick="deleteTemplate()"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+
+        <div class="section-head" style="margin-top: 10px; margin-bottom: 8px;">
+            <span class="section-label">Prescription Sets</span>
+        </div>
+
+        <div class="template-card">
+            <div class="tpl-icon" style="background:var(--purple-bg); color:var(--purple);"><i class="fa-solid fa-pills"></i></div>
+            <div class="tpl-info">
+                <div class="tpl-title">Standard Pain Relief</div>
+                <div class="tpl-meta">Paracetamol + Ibuprofen • Global</div>
+            </div>
+            <div class="tpl-actions">
+                <button class="btn btn-sm btn-secondary" onclick="showTemplateSheet('Edit Template')"><i class="fa-solid fa-pen"></i></button>
+            </div>
+        </div>
+
+        <div class="section-head" style="margin-top: 10px; margin-bottom: 8px;">
+            <span class="section-label">Certificates & Forms</span>
+        </div>
+
+        <div class="template-card">
+            <div class="tpl-icon" style="background:var(--amber-bg); color:var(--amber);"><i class="fa-solid fa-file-medical"></i></div>
+            <div class="tpl-info">
+                <div class="tpl-title">Medical Leave Certificate</div>
+                <div class="tpl-meta">Standard Hospital Template</div>
+            </div>
+            <div class="tpl-actions">
+                <button class="btn btn-sm btn-secondary" onclick="showTemplateSheet('Edit Template')"><i class="fa-solid fa-pen"></i></button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Template Sheet -->
+    <div class="sheet-overlay" id="templateSheet" onclick="closeTemplateSheet()">
+        <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title" id="templateSheetTitle">Create New Template</div>
+            <div class="form-group">
+                <label class="form-label">Template Title</label>
+                <input class="form-input" type="text" placeholder="e.g. Pediatric Viral Fever">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Template Type</label>
+                <select class="form-input form-select">
+                    <option>Consultation</option>
+                    <option>Prescription</option>
+                    <option>Certificate</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Scope</label>
+                <select class="form-input form-select">
+                    <option>Global (All Staff)</option>
+                    <option>Personal (Just Me)</option>
+                </select>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="saveTemplate()">Save Template</button>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+    function setFilter(el) {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function showTemplateSheet(title) {
+        document.getElementById('templateSheetTitle').innerText = title;
+        document.getElementById('templateSheet').classList.add('open');
+    }
+
+    function closeTemplateSheet() {
+        document.getElementById('templateSheet').classList.remove('open');
+    }
+
+    function saveTemplate() {
+        closeTemplateSheet();
+        alert('Template saved successfully!');
+    }
+
+    function deleteTemplate() {
+        if(confirm('Are you sure you want to delete this template?')) {
+            alert('Template deleted.');
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add / Edit Staff – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.form-card { background: var(--card); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--divider); margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full-width { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../settings/staff-management.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title" id="pageTitle">Add New Staff Member</span>
+    </div>
+
+    <div class="scroll-area" style="padding-top: 16px;">
+        <div class="form-card view-enter">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Personal Information</span></div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Full Name <span style="color:var(--red)">*</span></label>
+                    <input class="form-input" type="text" placeholder="Staff Name">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Phone Number</label>
+                    <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Email Address</label>
+                    <input class="form-input" type="email" placeholder="staff@hospital.com">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card view-enter" style="animation-delay: 0.1s;">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Role & Permissions</span></div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Department / Role <span style="color:var(--red)">*</span></label>
+                    <select class="form-input form-select">
+                        <option>System Admin</option>
+                        <option>Pharmacy Manager</option>
+                        <option>Head Nurse</option>
+                        <option>Receptionist</option>
+                        <option>Lab Technician</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Access Level</label>
+                    <select class="form-input form-select">
+                        <option>Full Access (All Modules)</option>
+                        <option>Dept Access (Specific Department)</option>
+                        <option>Clinical Access (Consultations & Vitals)</option>
+                        <option>Frontdesk Access (Appointments & Billing)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 0 4px 20px;">
+            <button class="btn btn-primary btn-full" style="padding: 16px; font-size: 0.95rem; box-shadow: var(--shadow-md)" onclick="saveStaff()">
+                <i class="fa-solid fa-user-check"></i> Save Staff Profile
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+    // Just a quick logic to adapt the title if editing
+    window.onload = function() {
+        if(window.location.search.includes('edit=true')) {
+            document.getElementById('pageTitle').innerText = 'Edit Staff Profile';
+        }
+    }
+    
+    function saveStaff() {
+        alert('Staff profile saved successfully.');
+        window.location.href='../settings/staff-management.html';
+    }
+</script>
+</body>
+</html>

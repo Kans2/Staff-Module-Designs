@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Dashboard – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* ── Dashboard Header ── */
+.dash-header { padding: 20px 16px 0; flex-shrink: 0; }
+.greeting-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.greeting-text { flex: 1; }
+.greeting-hi { font-size: 0.78rem; color: var(--ink-3); font-weight: 500; }
+.greeting-name { font-size: 1.4rem; font-weight: 900; color: var(--ink); letter-spacing: -0.04em; line-height: 1.15; }
+.greeting-name span { color: var(--green); }
+.staff-avatar { width: 48px; height: 48px; border-radius: 16px; object-fit: cover; border: 3px solid #fff; box-shadow: var(--shadow-md); cursor: pointer; }
+.date-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border-radius: 20px; padding: 6px 12px; font-size: 0.72rem; color: var(--ink-2); font-weight: 600; box-shadow: var(--shadow-xs); margin-top: 10px; }
+.date-chip i { color: var(--green); font-size: 0.7rem; }
+
+/* ── Hero Status Row ── */
+.hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hero-card {
+    border-radius: var(--r-xl);
+    padding: 18px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.hero-card::before {
+    content: '';
+    position: absolute;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -30px; right: -25px;
+}
+.hero-card-green { background: linear-gradient(140deg, var(--green) 0%, #27874b 60%, #1d5c33 100%); }
+.hero-card-blue  { background: linear-gradient(140deg, #2563eb 0%, #1d4ed8 100%); }
+.hero-label { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.75; }
+.hero-num  { font-size: 2.8rem; font-weight: 900; letter-spacing: -0.05em; line-height: 1; margin: 4px 0; }
+.hero-sub  { font-size: 0.68rem; opacity: 0.75; font-weight: 600; }
+
+/* ── Stats Grid ── */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-card {
+    background: var(--card);
+    border-radius: var(--r-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    border: 1px solid rgba(88,80,60,0.04);
+    transition: var(--t);
+}
+.stat-card:active { transform: scale(0.96); }
+.stat-icon-wrap { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+.stat-count { font-size: 1.6rem; font-weight: 900; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
+.stat-label { font-size: 0.66rem; font-weight: 600; color: var(--ink-3); line-height: 1.3; margin-top: 1px; }
+.stat-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.6rem; font-weight: 700; padding: 3px 6px; border-radius: 6px; }
+
+/* ── Doctor Status Board ── */
+.doctor-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--divider); }
+.doctor-row:last-child { border-bottom: none; padding-bottom: 0; }
+.doctor-row:first-child { padding-top: 0; }
+.doc-avatar-sm { width: 40px; height: 40px; border-radius: 13px; object-fit: cover; flex-shrink: 0; background: var(--surface); position: relative; }
+.doc-status-ring { position: relative; }
+.doc-status-ring .status-dot { position: absolute; bottom: -1px; right: -1px; width: 11px; height: 11px; border: 2.5px solid var(--card); }
+.doc-info { flex: 1; min-width: 0; }
+.doc-name { font-size: 0.82rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-dept { font-size: 0.65rem; color: var(--ink-3); margin-top: 1px; }
+.doc-token-col { text-align: right; }
+.doc-token-num { font-size: 0.82rem; font-weight: 800; color: var(--green); }
+.doc-token-label { font-size: 0.6rem; color: var(--ink-3); }
+
+/* ── Quick Actions ── */
+.quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.quick-btn {
+    background: var(--card);
+    border: none;
+    border-radius: 14px;
+    padding: 12px 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    cursor: pointer; box-shadow: var(--shadow-sm); transition: var(--t); text-decoration: none;
+}
+.quick-btn:active { transform: scale(0.93); }
+.quick-icon { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.quick-label { font-size: 0.58rem; font-weight: 700; color: var(--ink-2); text-align: center; line-height: 1.3; }
+
+/* ── AI Booking Stats ── */
+.ai-card { background: linear-gradient(135deg,#f8f4e8 0%,#f0ede6 100%); border-radius: var(--r-lg); padding: 16px; border: 1px solid rgba(26,107,58,0.1); }
+.ai-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ai-icon-wrap { width: 36px; height: 36px; background: var(--green); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.9rem; }
+.ai-title { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+.ai-sub   { font-size: 0.66rem; color: var(--ink-3); }
+.ai-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ai-stat-box { background: rgba(255,255,255,0.7); border-radius: 10px; padding: 10px; text-align: center; }
+.ai-stat-num  { font-size: 1.3rem; font-weight: 900; color: var(--ink); letter-spacing: -0.03em; }
+.ai-stat-desc { font-size: 0.6rem; color: var(--ink-3); font-weight: 600; margin-top: 2px; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div class="app">
+
+    <!-- Header -->
+    <div class="dash-header">
+        <div class="greeting-row">
+            <div class="greeting-text">
+                <div class="greeting-hi">Good Morning 🌿</div>
+                <div class="greeting-name">Hey, <span>Kavitha</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+                <a class="notif-btn" href="../dashboard/notifications.html">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-dot"></span>
+                </a>
+                <div style="width:48px;height:48px;border-radius:16px;background:var(--green);color:#fff;font-size:1.1rem;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:var(--shadow-md);cursor:pointer;" onclick="goTo('../settings/settings.html')">K</div>
+            </div>
+        </div>
+        <div class="date-chip">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="today-date">Wednesday, 13 May 2026</span>
+        </div>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area">
+
+        <!-- Hero Row -->
+        <div class="hero-row view-enter" style="animation-delay:0.04s">
+            <div class="hero-card hero-card-green">
+                <div class="hero-label"><i class="fa-solid fa-ticket"></i> Token Queue</div>
+                <div class="hero-num">14</div>
+                <div class="hero-sub">Currently serving</div>
+            </div>
+            <div class="hero-card hero-card-blue" style="cursor:pointer" onclick="goTo('../clinical/emergency.html')">
+                <div class="hero-label"><i class="fa-solid fa-triangle-exclamation"></i> ER Active</div>
+                <div class="hero-num">5</div>
+                <div class="hero-sub">Active visits now</div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="section-head"><span class="section-label">Today's Overview</span></div>
+        <div class="stats-grid view-enter" style="animation-delay:0.08s">
+            <a class="stat-card" href="../appointments/appointments.html">
+                <div class="stat-icon-wrap" style="background:var(--blue-bg);color:var(--blue)"><i class="fa-regular fa-calendar-check"></i></div>
+                <div>
+                    <div class="stat-count">24</div>
+                    <div class="stat-label">Appointments Today</div>
+                </div>
+                <div class="stat-chip" style="background:var(--blue-bg);color:var(--blue)"><i class="fa-solid fa-arrow-up" style="font-size:0.5rem"></i> 4 new</div>
+            </a>
+            <a class="stat-card" href="../billing/billing.html">
+                <div class="stat-icon-wrap" style="background:var(--amber-bg);color:var(--amber)"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <div>
+                    <div class="stat-count">7</div>
+                    <div class="stat-label">Pending Billing</div>
+                </div>
+                <div class="stat-chip" style="background:var(--amber-bg);color:var(--amber)">Action needed</div>
+            </a>
+            <a class="stat-card" href="../departments/labs.html">
+                <div class="stat-icon-wrap" style="background:var(--teal-bg);color:var(--teal)"><i class="fa-solid fa-flask"></i></div>
+                <div>
+                    <div class="stat-count">9</div>
+                    <div class="stat-label">Lab Pickups Pending</div>
+                </div>
+                <div class="stat-chip" style="background:var(--teal-bg);color:var(--teal)">3 ready</div>
+            </a>
+            <a class="stat-card" href="pharmacy.html">
+                <div class="stat-icon-wrap" style="background:var(--purple-bg);color:var(--purple)"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                <div>
+                    <div class="stat-count">11</div>
+                    <div class="stat-label">Rx to Dispense</div>
+                </div>
+                <div class="stat-chip" style="background:var(--red-bg);color:var(--red)"><i class="fa-solid fa-circle" style="font-size:0.4rem"></i> 2 low stock</div>
+            </a>
+            <a class="stat-card" href="../patients/patients.html">
+                <div class="stat-icon-wrap" style="background:var(--green-subtle);color:var(--green)"><i class="fa-solid fa-users"></i></div>
+                <div>
+                    <div class="stat-count">3</div>
+                    <div class="stat-label">Walk-ins Registered</div>
+                </div>
+                <div class="stat-chip" style="background:var(--green-subtle);color:var(--green)">Today</div>
+            </a>
+            <a class="stat-card" href="../appointments/token-display.html">
+                <div class="stat-icon-wrap" style="background:var(--orange-bg);color:var(--orange)"><i class="fa-solid fa-display"></i></div>
+                <div>
+                    <div class="stat-count">TV</div>
+                    <div class="stat-label">Token Display</div>
+                </div>
+                <div class="stat-chip" style="background:var(--green-subtle);color:var(--green)"><i class="fa-solid fa-circle" style="font-size:0.4rem"></i> Live</div>
+            </a>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-head"><span class="section-label">Quick Actions</span></div>
+        <div class="quick-row view-enter" style="animation-delay:0.12s">
+            <a class="quick-btn" href="../appointments/appointments.html#checkin">
+                <div class="quick-icon" style="background:var(--green-subtle);color:var(--green)"><i class="fa-solid fa-user-check"></i></div>
+                <span class="quick-label">Check-in</span>
+            </a>
+            <a class="quick-btn" href="../clinical/new-er-patient.html">
+                <div class="quick-icon" style="background:var(--red-bg);color:var(--red)"><i class="fa-solid fa-truck-medical"></i></div>
+                <span class="quick-label">New ER</span>
+            </a>
+            <a class="quick-btn" href="../patients/add-patient.html">
+                <div class="quick-icon" style="background:var(--blue-bg);color:var(--blue)"><i class="fa-solid fa-user-plus"></i></div>
+                <span class="quick-label">Add Patient</span>
+            </a>
+            <a class="quick-btn" href="../billing/new-opd-bill.html">
+                <div class="quick-icon" style="background:var(--amber-bg);color:var(--amber)"><i class="fa-solid fa-receipt"></i></div>
+                <span class="quick-label">New Bill</span>
+            </a>
+            <a class="quick-btn" href="../appointments/token-display.html">
+                <div class="quick-icon" style="background:var(--orange-bg);color:var(--orange)"><i class="fa-solid fa-ticket"></i></div>
+                <span class="quick-label">Call Token</span>
+            </a>
+            <a class="quick-btn" href="../departments/labs.html">
+                <div class="quick-icon" style="background:var(--teal-bg);color:var(--teal)"><i class="fa-solid fa-vials"></i></div>
+                <span class="quick-label">Lab Upload</span>
+            </a>
+            <a class="quick-btn" href="pharmacy.html">
+                <div class="quick-icon" style="background:var(--purple-bg);color:var(--purple)"><i class="fa-solid fa-pills"></i></div>
+                <span class="quick-label">Dispense</span>
+            </a>
+            <a class="quick-btn" href="../dashboard/notifications.html">
+                <div class="quick-icon" style="background:var(--pink-bg);color:var(--pink)"><i class="fa-solid fa-paper-plane"></i></div>
+                <span class="quick-label">Notify</span>
+            </a>
+        </div>
+
+        <!-- Doctor Status Board -->
+        <div class="section-head">
+            <span class="section-label">Doctor Status Board</span>
+            <a class="section-link" href="../clinical/doctors.html">All doctors</a>
+        </div>
+        <div class="card view-enter" style="animation-delay:0.16s">
+            <div class="doctor-row">
+                <div class="doc-status-ring">
+                    <div style="width:40px;height:40px;border-radius:13px;background:var(--green);color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">SG</div>
+                    <span class="status-dot active"></span>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Dr. Goharsha</div>
+                    <div class="doc-dept">Pediatrics · Room 3</div>
+                </div>
+                <div class="doc-token-col">
+                    <div class="doc-token-num">#14</div>
+                    <div class="doc-token-label">Serving</div>
+                </div>
+                <span class="badge badge-green">Active</span>
+            </div>
+            <div class="doctor-row">
+                <div class="doc-status-ring">
+                    <div style="width:40px;height:40px;border-radius:13px;background:#7c3aed;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">MR</div>
+                    <span class="status-dot active"></span>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Dr. Rajesh</div>
+                    <div class="doc-dept">Neonatology · Room 1</div>
+                </div>
+                <div class="doc-token-col">
+                    <div class="doc-token-num">#9</div>
+                    <div class="doc-token-label">Serving</div>
+                </div>
+                <span class="badge badge-green">Active</span>
+            </div>
+            <div class="doctor-row">
+                <div class="doc-status-ring">
+                    <div style="width:40px;height:40px;border-radius:13px;background:#d97706;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">KP</div>
+                    <span class="status-dot away"></span>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Dr. Priya K.</div>
+                    <div class="doc-dept">Obstetrics · Room 2</div>
+                </div>
+                <div class="doc-token-col">
+                    <div class="doc-token-num">—</div>
+                    <div class="doc-token-label">On break</div>
+                </div>
+                <span class="badge badge-amber">Break</span>
+            </div>
+            <div class="doctor-row">
+                <div class="doc-status-ring">
+                    <div style="width:40px;height:40px;border-radius:13px;background:#0d9488;color:#fff;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">AN</div>
+                    <span class="status-dot busy"></span>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Dr. Nair</div>
+                    <div class="doc-dept">Emergency · Room 5</div>
+                </div>
+                <div class="doc-token-col">
+                    <div class="doc-token-num">ER</div>
+                    <div class="doc-token-label">In ER</div>
+                </div>
+                <span class="badge badge-red">In ER</span>
+            </div>
+        </div>
+
+        <!-- AI Booking Stats -->
+        <div class="section-head">
+            <span class="section-label">AI Booking Stats</span>
+            <a class="section-link" href="../dashboard/ai-chats.html">View chats</a>
+        </div>
+        <div class="ai-card view-enter" style="animation-delay:0.2s">
+            <div class="ai-header">
+                <div class="ai-icon-wrap"><i class="fa-solid fa-robot"></i></div>
+                <div>
+                    <div class="ai-title">MiracleAI WhatsApp Bot</div>
+                    <div class="ai-sub">Today's auto-bookings</div>
+                </div>
+                <span class="badge badge-green" style="margin-left:auto"><i class="fa-solid fa-circle" style="font-size:0.4rem"></i> Live</span>
+            </div>
+            <div class="ai-stats-row">
+                <div class="ai-stat-box">
+                    <div class="ai-stat-num" style="color:var(--green)">18</div>
+                    <div class="ai-stat-desc">Bookings via AI</div>
+                </div>
+                <div class="ai-stat-box">
+                    <div class="ai-stat-num" style="color:var(--blue)">94%</div>
+                    <div class="ai-stat-desc">Booking Success</div>
+                </div>
+                <div class="ai-stat-box">
+                    <div class="ai-stat-num" style="color:var(--purple)">3</div>
+                    <div class="ai-stat-desc">Need Follow-up</div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /scroll-area -->
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" href="../dashboard/staff-dashboard.html">
+            <div class="nav-icon"><i class="fa-solid fa-house"></i></div>
+            <span class="nav-text">Home</span>
+        </a>
+        <a class="nav-item" href="../appointments/appointments.html">
+            <div class="nav-icon"><i class="fa-regular fa-calendar-check"></i><div class="nav-badge">24</div></div>
+            <span class="nav-text">Appts</span>
+        </a>
+        <a class="nav-item" href="../patients/patients.html">
+            <div class="nav-icon"><i class="fa-solid fa-users"></i></div>
+            <span class="nav-text">Patients</span>
+        </a>
+        <a class="nav-item" href="../billing/billing.html">
+            <div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i><div class="nav-badge">7</div></div>
+            <span class="nav-text">Billing</span>
+        </a>
+        <a class="nav-item" href="../settings/settings.html">
+            <div class="nav-icon"><i class="fa-solid fa-sliders"></i></div>
+            <span class="nav-text">More</span>
+        </a>
+    </nav>
+
+</div>
+<script>
+function goTo(url) { window.location.href = url; }
+const d = new Date();
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+document.getElementById('today-date').textContent=`${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+</script>
+</body>
+</html>

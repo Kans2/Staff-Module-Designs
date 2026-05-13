@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultations – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* Consultations Specific */
+.consult-card {
+    padding: 14px; border-bottom: 1px solid var(--divider);
+    cursor: pointer; transition: var(--t);
+}
+.consult-card:last-child { border-bottom: none; }
+.consult-card:active { background: var(--surface); }
+.consult-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.pat-info { display: flex; gap: 10px; align-items: center; }
+.pat-avatar {
+    width: 38px; height: 38px; border-radius: 12px; background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 800; color: var(--ink-2); flex-shrink: 0;
+}
+.pat-name { font-size: 0.85rem; font-weight: 800; color: var(--ink); }
+.pat-meta { font-size: 0.65rem; color: var(--ink-3); margin-top: 2px; }
+.consult-time { font-size: 0.65rem; font-weight: 700; color: var(--ink-3); text-align: right; }
+
+.consult-body { background: var(--surface); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.consult-doc-row { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 600; color: var(--ink-2); }
+.doc-dot { width: 8px; height: 8px; border-radius: 50%; }
+.consult-summary { font-size: 0.75rem; color: var(--ink); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.status-badge { margin-top: 8px; display: inline-flex; }
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="top-bar">
+        <a class="back-btn" href="../settings/settings.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Consultations (View Only)</span>
+    </div>
+
+    <!-- Filters -->
+    <div style="padding: 12px 16px 0; flex-shrink: 0;">
+        <div class="search-wrap" style="margin-bottom: 10px;">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="search-input" type="text" placeholder="Search by patient, doctor...">
+        </div>
+        <div class="filter-row">
+            <span class="filter-chip active" onclick="setFilter(this)">All</span>
+            <span class="filter-chip" onclick="setFilter(this)">Completed</span>
+            <span class="filter-chip" onclick="setFilter(this)">In Progress</span>
+            <span class="filter-chip" onclick="setFilter(this)">Follow-up Needed</span>
+        </div>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area">
+        
+        <div class="section-head" style="margin-bottom: 8px;">
+            <span class="section-label">Today's Consultations</span>
+        </div>
+
+        <div class="card" style="padding: 0;">
+            <div class="consult-card" onclick="alert('Viewing detailed consultation record (Read Only)')">
+                <div class="consult-header">
+                    <div class="pat-info">
+                        <div class="pat-avatar" style="background:var(--green);color:#fff;">RK</div>
+                        <div>
+                            <div class="pat-name">Ramya Krishnan</div>
+                            <div class="pat-meta">MRC-10091 • 32 yrs</div>
+                        </div>
+                    </div>
+                    <div class="consult-time">
+                        <div style="color:var(--ink);">09:15 AM</div>
+                        <div class="status-badge badge badge-green">Completed</div>
+                    </div>
+                </div>
+                <div class="consult-body">
+                    <div class="consult-doc-row">
+                        <div class="doc-dot" style="background:var(--green)"></div> Dr. Goharsha (Pediatrics)
+                    </div>
+                    <div class="consult-summary">
+                        Patient reports mild fever for 2 days. Prescribed paracetamol. Ordered CBC lab test.
+                    </div>
+                </div>
+            </div>
+
+            <div class="consult-card" onclick="alert('Viewing detailed consultation record (Read Only)')">
+                <div class="consult-header">
+                    <div class="pat-info">
+                        <div class="pat-avatar" style="background:var(--blue);color:#fff;">PM</div>
+                        <div>
+                            <div class="pat-name">Priya Mehta</div>
+                            <div class="pat-meta">MRC-10092 • 28 yrs</div>
+                        </div>
+                    </div>
+                    <div class="consult-time">
+                        <div style="color:var(--ink);">10:10 AM</div>
+                        <div class="status-badge badge badge-blue">In Progress</div>
+                    </div>
+                </div>
+                <div class="consult-body">
+                    <div class="consult-doc-row">
+                        <div class="doc-dot" style="background:var(--purple)"></div> Dr. Rajesh (Neonatology)
+                    </div>
+                    <div class="consult-summary" style="color:var(--ink-3); font-style:italic;">
+                        Consultation currently ongoing...
+                    </div>
+                </div>
+            </div>
+            
+            <div class="consult-card" onclick="alert('Viewing detailed consultation record (Read Only)')">
+                <div class="consult-header">
+                    <div class="pat-info">
+                        <div class="pat-avatar" style="background:var(--amber);color:#fff;">AS</div>
+                        <div>
+                            <div class="pat-name">Ananya Sharma</div>
+                            <div class="pat-meta">MRC-10085 • 26 yrs</div>
+                        </div>
+                    </div>
+                    <div class="consult-time">
+                        <div style="color:var(--ink);">Yesterday</div>
+                        <div class="status-badge badge badge-gray">Completed</div>
+                    </div>
+                </div>
+                <div class="consult-body">
+                    <div class="consult-doc-row">
+                        <div class="doc-dot" style="background:var(--green)"></div> Dr. Goharsha (Pediatrics)
+                    </div>
+                    <div class="consult-summary">
+                        Routine check-up. All vitals normal. Follow-up scheduled for next month.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Notice -->
+        <div style="margin-top: 16px; background: var(--blue-bg); border-radius: var(--r-md); padding: 12px; display: flex; gap: 10px; align-items: flex-start;">
+            <i class="fa-solid fa-circle-info" style="color:var(--blue); margin-top:2px;"></i>
+            <div style="font-size: 0.7rem; color: var(--ink-2); line-height: 1.4;">
+                <strong style="color:var(--blue)">Read-Only Access:</strong> Staff accounts can view consultation summaries and prescriptions for billing/pharmacy purposes, but cannot edit clinical notes. Only attending doctors can edit consultations.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+    function setFilter(el) {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+    }
+</script>
+</body>
+</html>

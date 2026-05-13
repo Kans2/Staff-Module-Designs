@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Detail – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* Appt Detail Specific */
+.detail-hero { background: var(--card); padding: 24px 20px; border-radius: 0 0 var(--r-xl) var(--r-xl); box-shadow: var(--shadow-sm); text-align: center; }
+.hero-status { display: inline-flex; margin-bottom: 12px; }
+.hero-time { font-size: 2rem; font-weight: 900; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+.hero-date { font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }
+
+.detail-card { background: var(--card); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); margin-bottom: 16px; border: 1px solid var(--divider); }
+.d-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--divider); }
+.d-row:last-child { border-bottom: none; padding-bottom: 0; }
+.d-label { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
+.d-val { font-size: 0.85rem; font-weight: 800; color: var(--ink); text-align: right; }
+
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="top-bar" style="background: var(--card);">
+        <a class="back-btn" href="../appointments/appointments.html" style="box-shadow: none; border: 1px solid var(--divider);"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Appointment Details</span>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area" style="padding-top: 0;">
+        
+        <div class="detail-hero view-enter">
+            <div class="hero-status"><span class="badge badge-green">Confirmed</span></div>
+            <div class="hero-time">09:00 AM</div>
+            <div class="hero-date">Wednesday, 13 May 2026</div>
+        </div>
+
+        <div class="detail-card view-enter" style="animation-delay: 0.05s; margin-top: 16px;">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--ink); margin-bottom: 8px;">Patient Info</div>
+            <div class="d-row">
+                <div class="d-label">Name</div>
+                <div class="d-val">Ramya Krishnan</div>
+            </div>
+            <div class="d-row">
+                <div class="d-label">MRN</div>
+                <div class="d-val">MRC-10091</div>
+            </div>
+            <div class="d-row">
+                <div class="d-label">Visit Type</div>
+                <div class="d-val">Follow-up</div>
+            </div>
+        </div>
+
+        <div class="detail-card view-enter" style="animation-delay: 0.1s;">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--ink); margin-bottom: 8px;">Doctor & Room</div>
+            <div class="d-row">
+                <div class="d-label">Doctor</div>
+                <div class="d-val">Dr. Goharsha</div>
+            </div>
+            <div class="d-row">
+                <div class="d-label">Department</div>
+                <div class="d-val">Pediatrics</div>
+            </div>
+            <div class="d-row">
+                <div class="d-label">Room</div>
+                <div class="d-val">Room 3</div>
+            </div>
+        </div>
+
+        <div class="action-grid view-enter" style="animation-delay: 0.15s;">
+            <button class="btn btn-primary" onclick="alert('Checked In! Token Assigned.')">
+                <i class="fa-solid fa-user-check"></i> Check In
+            </button>
+            <button class="btn btn-secondary" onclick="alert('Open Reschedule sheet')">
+                <i class="fa-solid fa-calendar-pen"></i> Reschedule
+            </button>
+            <button class="btn btn-ghost" style="grid-column: 1 / -1; color: var(--red); border-color: var(--red-bg);" onclick="if(confirm('Cancel?')) alert('Cancelled')">
+                <i class="fa-solid fa-xmark"></i> Cancel Appointment
+            </button>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

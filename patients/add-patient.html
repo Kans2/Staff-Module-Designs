@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Patient – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.form-card { background: var(--card); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--divider); margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full-width { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../patients/patients.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Register New Patient</span>
+    </div>
+
+    <div class="scroll-area" style="padding-top: 16px;">
+        <div class="form-card view-enter">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Personal Details</span></div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Full Name <span style="color:var(--red)">*</span></label>
+                    <input class="form-input" type="text" placeholder="First and Last Name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Age</label>
+                    <input class="form-input" type="number" placeholder="Years">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Gender</label>
+                    <select class="form-input form-select">
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Phone Number <span style="color:var(--red)">*</span></label>
+                    <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Address</label>
+                    <textarea class="form-input" style="min-height:60px; resize:vertical; font-family:'Outfit'" placeholder="City, Area, ZIP code"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card view-enter" style="animation-delay: 0.1s;">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Medical Profile</span></div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Blood Group</label>
+                    <select class="form-input form-select">
+                        <option value="">Select</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Known Allergies</label>
+                    <input class="form-input" type="text" placeholder="e.g. Penicillin, Peanuts">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Emergency Contact Name</label>
+                    <input class="form-input" type="text" placeholder="Contact Person">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Emergency Contact Phone</label>
+                    <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX">
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 0 4px 20px;">
+            <button class="btn btn-primary btn-full" style="padding: 16px; font-size: 0.95rem; box-shadow: var(--shadow-md)" onclick="saveAndGoBack()">
+                <i class="fa-solid fa-user-plus"></i> Register Patient
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+    function saveAndGoBack() {
+        alert('Patient registered! MRN: MRC-10094 assigned.');
+        window.location.href='../patients/patients.html';
+    }
+</script>
+</body>
+</html>

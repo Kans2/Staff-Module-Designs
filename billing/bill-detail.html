@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bill Detail – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.bill-header { text-align: center; margin-bottom: 20px; }
+.bill-id { font-size: 1.2rem; font-weight: 900; color: var(--ink); }
+.bill-date { font-size: 0.75rem; color: var(--ink-3); }
+.patient-card { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: var(--r-xl); padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 16px; border: 1px solid var(--divider); }
+.p-av { width: 44px; height: 44px; border-radius: 14px; background: var(--blue-bg); color: var(--blue); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; }
+.p-name { font-size: 0.9rem; font-weight: 800; color: var(--ink); }
+.p-meta { font-size: 0.7rem; color: var(--ink-3); margin-top: 2px; }
+.invoice-card { background: var(--card); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); border: 1px dashed var(--divider); margin-bottom: 16px; }
+.inv-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--surface); }
+.inv-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.inv-item { color: var(--ink-2); font-weight: 600; }
+.inv-amt { color: var(--ink); font-weight: 700; }
+.totals { margin-top: 12px; border-top: 1px solid var(--divider); padding-top: 12px; }
+.totals-row { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; color: var(--ink-3); }
+.grand-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 900; color: var(--green); margin-top: 8px; border-top: 1px solid var(--divider); padding-top: 8px; }
+.status-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; }
+.status-paid { background: var(--green-subtle); color: var(--green); }
+.status-pending { background: var(--amber-bg); color: var(--amber); }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="billing.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Invoice Detail</span>
+    </div>
+
+    <div class="scroll-area" style="padding-top: 20px;">
+        <div class="view-enter">
+            <div class="bill-header">
+                <div class="bill-id">INV-1092</div>
+                <div class="bill-date">13 May 2026, 09:45 AM</div>
+                <div style="margin-top: 8px;">
+                    <span class="status-pill status-paid" id="billStatus"><i class="fa-solid fa-check"></i> Paid via UPI</span>
+                </div>
+            </div>
+
+            <div class="patient-card">
+                <div class="p-av">RM</div>
+                <div>
+                    <div class="p-name">Rahul Menon</div>
+                    <div class="p-meta">MRN: MRC-10085 • OPD Visit</div>
+                </div>
+            </div>
+
+            <div class="invoice-card">
+                <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Particulars</span></div>
+                <div class="inv-row">
+                    <span class="inv-item">Consultation (Dr. Goharsha)</span>
+                    <span class="inv-amt">₹ 500</span>
+                </div>
+                <div class="inv-row">
+                    <span class="inv-item">Registration Fee</span>
+                    <span class="inv-amt">₹ 150</span>
+                </div>
+                <div class="inv-row">
+                    <span class="inv-item">CBC Blood Test</span>
+                    <span class="inv-amt">₹ 400</span>
+                </div>
+                
+                <div class="totals">
+                    <div class="totals-row"><span>Subtotal</span><span>₹ 1050</span></div>
+                    <div class="totals-row"><span>Discount (10%)</span><span style="color:var(--red)">- ₹ 105</span></div>
+                    <div class="grand-total"><span>Grand Total</span><span>₹ 945</span></div>
+                </div>
+            </div>
+
+            <div class="action-grid">
+                <button class="btn btn-secondary" onclick="alert('Printing receipt...')"><i class="fa-solid fa-print"></i> Print</button>
+                <button class="btn btn-secondary" onclick="alert('Downloading PDF...')"><i class="fa-solid fa-download"></i> Download</button>
+                <button class="btn btn-ghost" style="grid-column: 1 / -1" onclick="alert('Sharing link via WhatsApp/SMS')"><i class="fa-solid fa-share-nodes"></i> Share Receipt</button>
+            </div>
+            
+            <button class="btn btn-primary btn-full" id="collectBtn" style="display:none;" onclick="collectPayment()"><i class="fa-solid fa-money-bill-wave"></i> Collect Payment</button>
+        </div>
+    </div>
+</div>
+<script>
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        if (status === 'pending') {
+            const st = document.getElementById('billStatus');
+            st.className = 'status-pill status-pending';
+            st.innerHTML = '<i class="fa-solid fa-clock"></i> Payment Pending';
+            document.getElementById('collectBtn').style.display = 'flex';
+        }
+    }
+    function collectPayment() {
+        alert('Payment collected successfully!');
+        window.location.reload();
+    }
+</script>
+</body>
+</html>

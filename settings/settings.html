@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* Settings Specific */
+.settings-group { margin-bottom: 24px; }
+.settings-group-title { font-size: 0.8rem; font-weight: 800; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; padding-left: 4px; }
+.settings-card {
+    background: var(--card); border-radius: var(--r-xl);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--divider);
+    overflow: hidden;
+}
+.setting-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px; border-bottom: 1px solid var(--divider);
+    text-decoration: none; color: var(--ink);
+    transition: var(--t); cursor: pointer;
+}
+.setting-item:last-child { border-bottom: none; }
+.setting-item:active { background: var(--surface); }
+.setting-icon-wrap {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+}
+.setting-info { flex: 1; }
+.setting-title { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.setting-desc { font-size: 0.65rem; color: var(--ink-3); margin-top: 2px; }
+.setting-chevron { color: var(--ink-4); font-size: 0.8rem; }
+
+/* Profile Hero */
+.profile-hero {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px; background: var(--card);
+    border-radius: var(--r-xl); box-shadow: var(--shadow-sm);
+    margin-bottom: 24px; border: 1px solid var(--divider);
+}
+.ph-avatar {
+    width: 64px; height: 64px; border-radius: 20px;
+    background: var(--green); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; font-weight: 900; border: 3px solid var(--green-subtle);
+}
+.ph-name { font-size: 1.2rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.ph-role { font-size: 0.75rem; font-weight: 600; color: var(--green); background: var(--green-subtle); padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="top-bar">
+        <a class="back-btn" href="../dashboard/staff-dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Menu & Settings</span>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area">
+        
+        <div class="profile-hero view-enter">
+            <div class="ph-avatar">K</div>
+            <div>
+                <div class="ph-name">Kavitha Nair</div>
+                <div class="ph-role">Admin Staff</div>
+                <div style="font-size: 0.65rem; color: var(--ink-3); margin-top: 6px;">Miracle Women & Children's Hospital</div>
+            </div>
+        </div>
+
+        <div class="settings-group view-enter" style="animation-delay: 0.05s">
+            <div class="settings-group-title">Hospital Management</div>
+            <div class="settings-card">
+                <a class="setting-item" href="../clinical/doctors.html">
+                    <div class="setting-icon-wrap" style="background:var(--blue-bg);color:var(--blue)"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">Doctors & Schedules</div>
+                        <div class="setting-desc">Manage doctors, availability, breaks & leaves</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+                <a class="setting-item" href="../clinical/consultations.html">
+                    <div class="setting-icon-wrap" style="background:var(--teal-bg);color:var(--teal)"><i class="fa-solid fa-stethoscope"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">All Consultations</div>
+                        <div class="setting-desc">View past and ongoing consultation records</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+                <a class="setting-item" href="../settings/catalog.html">
+                    <div class="setting-icon-wrap" style="background:var(--amber-bg);color:var(--amber)"><i class="fa-solid fa-box-open"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">Catalog & Pricing</div>
+                        <div class="setting-desc">Procedures, medicines, implants & pricing</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="settings-group view-enter" style="animation-delay: 0.1s">
+            <div class="settings-group-title">Communication & Tools</div>
+            <div class="settings-card">
+                <a class="setting-item" href="../dashboard/notifications.html">
+                    <div class="setting-icon-wrap" style="background:var(--red-bg);color:var(--red)"><i class="fa-regular fa-bell"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">Notifications & Alerts</div>
+                        <div class="setting-desc">System alerts and manual notifications</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+                <a class="setting-item" href="../dashboard/ai-chats.html">
+                    <div class="setting-icon-wrap" style="background:var(--green-subtle);color:var(--green)"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">WhatsApp AI Chats</div>
+                        <div class="setting-desc">Review bot conversations and bookings</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+                <a class="setting-item" href="../settings/templates.html">
+                    <div class="setting-icon-wrap" style="background:var(--purple-bg);color:var(--purple)"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">Document Templates</div>
+                        <div class="setting-desc">Manage consult, prescription & org templates</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="settings-group view-enter" style="animation-delay: 0.15s">
+            <div class="settings-group-title">System Settings</div>
+            <div class="settings-card">
+                <a class="setting-item" href="../settings/general-settings.html">
+                    <div class="setting-icon-wrap" style="background:var(--surface);color:var(--ink-2)"><i class="fa-solid fa-building"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">General Info & Branches</div>
+                        <div class="setting-desc">Hospital details, locations and branding</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+                <a class="setting-item" href="../settings/staff-management.html">
+                    <div class="setting-icon-wrap" style="background:var(--surface);color:var(--ink-2)"><i class="fa-solid fa-users-gear"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">Staff Management</div>
+                        <div class="setting-desc">Add staff, assign roles and permissions</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+                <a class="setting-item" href="../settings/definition-master.html">
+                    <div class="setting-icon-wrap" style="background:var(--surface);color:var(--ink-2)"><i class="fa-solid fa-database"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">Definition Master</div>
+                        <div class="setting-desc">ICD codes, test types, measurement units</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+                <a class="setting-item" href="../settings/integrations.html">
+                    <div class="setting-icon-wrap" style="background:var(--surface);color:var(--ink-2)"><i class="fa-solid fa-link"></i></div>
+                    <div class="setting-info">
+                        <div class="setting-title">Integrations</div>
+                        <div class="setting-desc">Payment gateways, lab APIs</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right setting-chevron"></i>
+                </a>
+            </div>
+        </div>
+
+        <div style="padding: 20px 0; text-align: center;" class="view-enter" style="animation-delay: 0.2s">
+            <button class="btn btn-ghost" style="width: 100%; border-color: var(--red-bg); color: var(--red)" onclick="alert('Logging out...')">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+            </button>
+            <div style="font-size: 0.6rem; color: var(--ink-4); margin-top: 16px; font-weight: 600;">MiracleDoc System v2.1.0</div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+</body>
+</html>

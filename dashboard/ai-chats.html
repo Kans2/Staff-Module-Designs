@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI WhatsApp Chats – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* AI Chats Specific */
+.chat-card {
+    display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--divider); cursor: pointer; transition: var(--t);
+}
+.chat-card:active { background: var(--surface); }
+.chat-card:last-child { border-bottom: none; padding-bottom: 0; }
+.chat-card:first-child { padding-top: 0; }
+.chat-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--surface); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+}
+.chat-info { flex: 1; min-width: 0; }
+.chat-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.chat-name { font-size: 0.85rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-time { font-size: 0.6rem; font-weight: 600; color: var(--ink-3); flex-shrink: 0; }
+.chat-preview { font-size: 0.75rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* AI Stats Box */
+.ai-hero {
+    background: linear-gradient(135deg, #052e16 0%, #1a6b3a 100%);
+    border-radius: var(--r-xl); padding: 18px; color: #fff; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.ai-hero-num { font-size: 2.4rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.ai-hero-label { font-size: 0.7rem; font-weight: 600; opacity: 0.8; }
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="top-bar">
+        <a class="back-btn" href="../settings/settings.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">WhatsApp AI Bot</span>
+    </div>
+
+    <!-- Filters -->
+    <div style="padding: 12px 16px 0; flex-shrink: 0;">
+        <div class="filter-row">
+            <span class="filter-chip active" onclick="setFilter(this)">All Chats</span>
+            <span class="filter-chip" onclick="setFilter(this)">Booked Appts <div class="badge badge-green" style="padding:2px 5px; margin-left:4px">18</div></span>
+            <span class="filter-chip" onclick="setFilter(this)">Needs Follow-up <div class="badge badge-red" style="padding:2px 5px; margin-left:4px">3</div></span>
+        </div>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area">
+        
+        <div class="ai-hero view-enter">
+            <div>
+                <div class="ai-hero-num">18</div>
+                <div class="ai-hero-label">Auto-booked today</div>
+            </div>
+            <div style="text-align: right;">
+                <i class="fa-brands fa-whatsapp" style="font-size: 2rem; color: #4ade80; margin-bottom: 8px; display: block;"></i>
+                <div class="badge badge-green" style="background:rgba(255,255,255,0.2); color:#fff; border:none;">Bot Active</div>
+            </div>
+        </div>
+
+        <div class="section-head" style="margin-bottom: 8px;">
+            <span class="section-label">Recent Conversations</span>
+        </div>
+
+        <div class="card view-enter" style="animation-delay: 0.05s;">
+            
+            <div class="chat-card" onclick="alert('Open AI Chat Transcript')">
+                <div class="chat-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="chat-info">
+                    <div class="chat-header-row">
+                        <div class="chat-name">+91 98765 43210 (Lakshmi)</div>
+                        <div class="chat-time">10:14 AM</div>
+                    </div>
+                    <div class="chat-preview"><i class="fa-solid fa-robot" style="color:var(--green);font-size:0.6rem;"></i> Confirmed booking for Dr. Goharsha tomorrow at 10 AM.</div>
+                    <div style="margin-top:6px;"><span class="badge badge-green"><i class="fa-solid fa-check"></i> Booked</span></div>
+                </div>
+            </div>
+
+            <div class="chat-card" onclick="alert('Open AI Chat Transcript')">
+                <div class="chat-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="chat-info">
+                    <div class="chat-header-row">
+                        <div class="chat-name">+91 87654 32109 (Ravi)</div>
+                        <div class="chat-time">09:45 AM</div>
+                    </div>
+                    <div class="chat-preview"><i class="fa-solid fa-user-clock" style="color:var(--amber);font-size:0.6rem;"></i> User asked about insurance coverage. Human handover requested.</div>
+                    <div style="margin-top:6px;"><span class="badge badge-red">Needs Follow-up</span></div>
+                </div>
+            </div>
+
+            <div class="chat-card" onclick="alert('Open AI Chat Transcript')">
+                <div class="chat-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="chat-info">
+                    <div class="chat-header-row">
+                        <div class="chat-name">+91 76543 21098</div>
+                        <div class="chat-time">08:30 AM</div>
+                    </div>
+                    <div class="chat-preview"><i class="fa-solid fa-robot" style="color:var(--green);font-size:0.6rem;"></i> Answered FAQ: "What are the visiting hours?"</div>
+                    <div style="margin-top:6px;"><span class="badge badge-gray">General Query</span></div>
+                </div>
+            </div>
+
+            <div class="chat-card" onclick="alert('Open AI Chat Transcript')">
+                <div class="chat-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="chat-info">
+                    <div class="chat-header-row">
+                        <div class="chat-name">+91 99887 76655 (Meena)</div>
+                        <div class="chat-time">Yesterday</div>
+                    </div>
+                    <div class="chat-preview"><i class="fa-solid fa-robot" style="color:var(--green);font-size:0.6rem;"></i> Sent automated appointment reminder.</div>
+                    <div style="margin-top:6px;"><span class="badge badge-blue">Reminder Sent</span></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+<script>
+    function setFilter(el) {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+    }
+</script>
+</body>
+</html>

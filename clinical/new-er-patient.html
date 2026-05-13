@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register ER Patient – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.form-card { background: var(--card); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--divider); margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full-width { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../clinical/emergency.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Register ER Patient</span>
+    </div>
+
+    <div class="scroll-area" style="padding-top: 16px;">
+        <div class="form-card view-enter">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Patient Selection</span></div>
+            <div class="form-group">
+                <label class="form-label">Search Patient / Name</label>
+                <div class="search-wrap" style="margin: 0;">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input class="search-input" type="text" placeholder="Name or patient ID...">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Emergency Contact Phone</label>
+                <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX">
+            </div>
+        </div>
+
+        <div class="form-card view-enter" style="animation-delay: 0.1s;">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Triage & Assessment</span></div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Chief Complaint <span style="color:var(--red)">*</span></label>
+                    <input class="form-input" type="text" placeholder="e.g. Chest pain, Seizure...">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Triage Level</label>
+                    <select class="form-input form-select">
+                        <option>🔴 Critical (Red)</option>
+                        <option>🟠 High (Orange)</option>
+                        <option>🟡 Medium (Yellow)</option>
+                        <option>🟢 Low (Green)</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Attending Doctor</label>
+                    <select class="form-input form-select">
+                        <option>Dr. Nair – Emergency</option>
+                        <option>Dr. Goharsha – Pediatrics</option>
+                        <option>Dr. Priya K. – OB-GYN</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card view-enter" style="animation-delay: 0.15s;">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Initial Vitals</span></div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">BP (mmHg)</label>
+                    <input class="form-input" type="text" placeholder="120/80">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">HR (bpm)</label>
+                    <input class="form-input" type="number" placeholder="72">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Temp (°C)</label>
+                    <input class="form-input" type="number" placeholder="36.8">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">O₂ Sat (%)</label>
+                    <input class="form-input" type="number" placeholder="98">
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 0 4px 20px;">
+            <button class="btn btn-primary btn-full" style="padding: 16px; font-size: 0.95rem; box-shadow: var(--shadow-md); background: var(--red); border-color: var(--red);" onclick="saveER()">
+                <i class="fa-solid fa-truck-medical"></i> Register ER Visit
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+    function saveER() {
+        alert('ER visit registered! Patient added to active list.');
+        window.location.href='../clinical/emergency.html';
+    }
+</script>
+</body>
+</html>

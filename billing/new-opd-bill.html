@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New OPD Bill – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.form-card { background: var(--card); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--divider); margin-bottom: 16px; }
+.line-item-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.line-item-row .form-input { padding: 10px 12px; font-size: 0.8rem; }
+.remove-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--red-bg); color: var(--red); display: flex; align-items: center; justify-content: center; border: none; font-size: 0.8rem; cursor: pointer; }
+.totals-box { background: var(--surface); border-radius: 12px; padding: 14px; margin-top: 16px; border: 1px dashed var(--divider); }
+.tot-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--ink-2); margin-bottom: 6px; }
+.tot-row.grand { font-size: 1.1rem; font-weight: 900; color: var(--green); border-top: 1px solid var(--divider); padding-top: 8px; margin-top: 4px; margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../billing/billing.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Create OPD Bill</span>
+    </div>
+
+    <div class="scroll-area" style="padding-top: 16px;">
+        <div class="form-card view-enter">
+            <div class="form-group">
+                <label class="form-label">Select Patient</label>
+                <div class="search-wrap" style="margin: 0;">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input class="search-input" type="text" placeholder="Search by MRN or Phone...">
+                </div>
+                <div style="font-size: 0.7rem; color: var(--ink-3); margin-top: 6px;">Patient selected: <strong>Priya Mehta (MRC-10092)</strong></div>
+            </div>
+        </div>
+
+        <div class="form-card view-enter" style="animation-delay: 0.1s;">
+            <div class="section-head" style="margin-bottom: 12px;">
+                <span class="section-label">Bill Items</span>
+                <button class="btn btn-sm btn-secondary" onclick="alert('Open Catalog Search')"><i class="fa-solid fa-plus"></i> Add Item</button>
+            </div>
+            
+            <div id="itemsContainer">
+                <div class="line-item-row">
+                    <input class="form-input" style="flex:2" type="text" value="Consultation (Dr. Goharsha)">
+                    <input class="form-input" style="flex:1" type="number" value="500">
+                    <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                </div>
+                <div class="line-item-row">
+                    <input class="form-input" style="flex:2" type="text" value="Registration Fee">
+                    <input class="form-input" style="flex:1" type="number" value="150">
+                    <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+
+            <div class="totals-box">
+                <div class="tot-row"><span>Subtotal</span><span>₹ 650</span></div>
+                <div class="tot-row"><span>Discount</span><span style="color:var(--red)">- ₹ 0</span></div>
+                <div class="tot-row grand"><span>Grand Total</span><span>₹ 650</span></div>
+            </div>
+        </div>
+
+        <div class="form-card view-enter" style="animation-delay: 0.15s;">
+            <div class="section-head" style="margin-bottom: 12px;"><span class="section-label">Payment Method</span></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <button class="btn btn-sm btn-secondary active-mode" style="border-color:var(--green); color:var(--green); background:var(--green-subtle)"><i class="fa-solid fa-qrcode"></i> UPI</button>
+                <button class="btn btn-sm btn-secondary"><i class="fa-regular fa-credit-card"></i> Card</button>
+                <button class="btn btn-sm btn-secondary"><i class="fa-solid fa-money-bill-wave"></i> Cash</button>
+                <button class="btn btn-sm btn-secondary"><i class="fa-solid fa-building-columns"></i> Bank</button>
+            </div>
+        </div>
+
+        <div style="padding: 0 4px 20px;">
+            <button class="btn btn-primary btn-full" style="padding: 16px; font-size: 0.95rem; box-shadow: var(--shadow-md)" onclick="saveBill()">
+                <i class="fa-solid fa-check-double"></i> Save & Collect Payment
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+    function saveBill() {
+        alert('Bill finalized and payment collected successfully!');
+        window.location.href='../billing/billing.html';
+    }
+</script>
+</body>
+</html>

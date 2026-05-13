@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* Notification Cards */
+.notif-card {
+    display: flex; gap: 12px;
+    padding: 14px 0; border-bottom: 1px solid var(--divider);
+    transition: var(--t); cursor: pointer;
+}
+.notif-card:last-child { border-bottom: none; padding-bottom: 0; }
+.notif-card:first-child { padding-top: 0; }
+.notif-card.unread .notif-content { opacity: 1; }
+.notif-card.read .notif-content { opacity: 0.7; }
+.notif-icon-wrap {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; position: relative;
+}
+.notif-card.unread .notif-icon-wrap::after {
+    content: ''; position: absolute; top: -2px; right: -2px;
+    width: 10px; height: 10px; background: var(--red);
+    border-radius: 50%; border: 2px solid var(--card);
+}
+.notif-content { flex: 1; min-width: 0; }
+.notif-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.notif-title { font-size: 0.85rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notif-time { font-size: 0.6rem; font-weight: 700; color: var(--ink-3); flex-shrink: 0; margin-left: 8px; }
+.notif-desc { font-size: 0.75rem; color: var(--ink-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Quick Actions in Notif */
+.notif-actions { display: flex; gap: 8px; margin-top: 8px; }
+.notif-action-btn {
+    background: var(--surface); color: var(--ink-2);
+    border: none; border-radius: 8px; padding: 6px 10px;
+    font-size: 0.65rem; font-weight: 700; font-family: 'Outfit', sans-serif;
+    cursor: pointer; transition: var(--t); display: inline-flex; align-items: center; gap: 4px;
+}
+.notif-action-btn.primary { background: var(--green-subtle); color: var(--green); }
+
+/* Compose Form */
+.compose-section { display: flex; flex-direction: column; gap: 14px; }
+.radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.radio-label {
+    background: var(--card); border: 1.5px solid var(--divider); border-radius: var(--r-md);
+    padding: 10px 14px; font-size: 0.75rem; font-weight: 700; color: var(--ink-2);
+    cursor: pointer; transition: var(--t); flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.radio-label i { font-size: 1.1rem; margin-bottom: 2px; }
+.radio-input { display: none; }
+.radio-input:checked + .radio-label {
+    background: var(--green-subtle); border-color: var(--green); color: var(--green);
+}
+.radio-input:checked + .radio-label.urgent {
+    background: var(--red-bg); border-color: var(--red); color: var(--red);
+}
+
+.textarea-input {
+    background: var(--surface); border: 1.5px solid var(--divider); border-radius: var(--r-md);
+    padding: 12px 14px; font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 500; color: var(--ink);
+    outline: none; width: 100%; resize: vertical; min-height: 100px; transition: var(--t);
+}
+.textarea-input:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px var(--green-subtle); }
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="top-bar">
+        <a class="back-btn" href="../dashboard/staff-dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Notifications</span>
+        <button class="top-bar-action" onclick="markAllRead()" title="Mark all as read"><i class="fa-solid fa-check-double"></i></button>
+    </div>
+
+    <!-- Tab Bar -->
+    <div style="padding: 12px 16px 0; flex-shrink: 0;">
+        <div class="tab-bar">
+            <button class="tab-item active" onclick="switchTab('inbox', this)">Inbox</button>
+            <button class="tab-item" onclick="switchTab('compose', this)">Send Alert</button>
+        </div>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area">
+
+        <!-- INBOX TAB -->
+        <div id="tab-inbox" class="view-enter">
+            <!-- Filters -->
+            <div class="h-scroll" style="margin-bottom: 12px; padding-bottom: 4px;">
+                <div class="filter-row" style="flex-wrap: nowrap; padding: 0;">
+                    <span class="filter-chip active" onclick="setFilter(this)">All</span>
+                    <span class="filter-chip" onclick="setFilter(this)">Unread <div class="badge badge-red" style="padding:2px 5px; margin-left:4px">3</div></span>
+                    <span class="filter-chip" onclick="setFilter(this)">Appts</span>
+                    <span class="filter-chip" onclick="setFilter(this)">ER</span>
+                    <span class="filter-chip" onclick="setFilter(this)">Labs</span>
+                    <span class="filter-chip" onclick="setFilter(this)">System</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <!-- Unread Notifications -->
+                <div class="notif-card unread" onclick="viewNotif(this)">
+                    <div class="notif-icon-wrap" style="background:var(--red-bg);color:var(--red)"><i class="fa-solid fa-truck-medical"></i></div>
+                    <div class="notif-content">
+                        <div class="notif-title-row">
+                            <div class="notif-title">New ER Patient Arrived</div>
+                            <div class="notif-time">Just now</div>
+                        </div>
+                        <div class="notif-desc">Critical triage: Chest pain. Patient Jayanthi S. added to queue. Please alert Dr. Nair immediately.</div>
+                        <div class="notif-actions">
+                            <button class="notif-action-btn primary" onclick="event.stopPropagation(); window.location.href='../clinical/emergency.html'"><i class="fa-solid fa-arrow-right"></i> View ER</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notif-card unread" onclick="viewNotif(this)">
+                    <div class="notif-icon-wrap" style="background:var(--blue-bg);color:var(--blue)"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="notif-content">
+                        <div class="notif-title-row">
+                            <div class="notif-title">Appointment Rescheduled</div>
+                            <div class="notif-time">10 mins ago</div>
+                        </div>
+                        <div class="notif-desc">Patient Priya Mehta requested to move appointment to 11:30 AM today with Dr. Rajesh.</div>
+                        <div class="notif-actions">
+                            <button class="notif-action-btn primary" onclick="event.stopPropagation(); alert('Approved')"><i class="fa-solid fa-check"></i> Approve</button>
+                            <button class="notif-action-btn" onclick="event.stopPropagation(); alert('Declined')"><i class="fa-solid fa-xmark"></i> Decline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notif-card unread" onclick="viewNotif(this)">
+                    <div class="notif-icon-wrap" style="background:var(--amber-bg);color:var(--amber)"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <div class="notif-content">
+                        <div class="notif-title-row">
+                            <div class="notif-title">Payment Pending Alert</div>
+                            <div class="notif-time">32 mins ago</div>
+                        </div>
+                        <div class="notif-desc">Billing for Token #8 (Ramya Krishnan) is still pending. Patient is waiting at pharmacy.</div>
+                    </div>
+                </div>
+
+                <!-- Read Notifications -->
+                <div class="notif-card read" onclick="viewNotif(this)">
+                    <div class="notif-icon-wrap" style="background:var(--green-subtle);color:var(--green)"><i class="fa-solid fa-robot"></i></div>
+                    <div class="notif-content">
+                        <div class="notif-title-row">
+                            <div class="notif-title">AI Booking Summary</div>
+                            <div class="notif-time">2 hrs ago</div>
+                        </div>
+                        <div class="notif-desc">MiracleAI WhatsApp bot successfully booked 18 appointments for today. 3 require manual follow-up.</div>
+                    </div>
+                </div>
+
+                <div class="notif-card read" onclick="viewNotif(this)">
+                    <div class="notif-icon-wrap" style="background:var(--purple-bg);color:var(--purple)"><i class="fa-solid fa-pills"></i></div>
+                    <div class="notif-content">
+                        <div class="notif-title-row">
+                            <div class="notif-title">Low Stock: Pharmacy</div>
+                            <div class="notif-time">Yesterday</div>
+                        </div>
+                        <div class="notif-desc">Oxytocin 10IU Injection is running low (4 units remaining). Please restock.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPOSE TAB -->
+        <div id="tab-compose" style="display: none;" class="view-enter">
+            <div class="section-head" style="margin-bottom: 8px;"><span class="section-label">Send New Alert</span></div>
+            
+            <div class="card compose-section">
+                <!-- Target Audience -->
+                <div class="form-group">
+                    <label class="form-label">Recipient Group</label>
+                    <select class="form-input form-select" id="targetAudience" onchange="toggleSpecificUser(this)">
+                        <option value="all_staff">All Staff Members</option>
+                        <option value="doctors">All Doctors</option>
+                        <option value="nurses">Nursing Staff</option>
+                        <option value="specific">Specific User / Patient</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="specificUserInput" style="display: none;">
+                    <label class="form-label">Search Recipient</label>
+                    <input class="form-input" type="text" placeholder="Type name or ID...">
+                </div>
+
+                <!-- Notification Category -->
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-input form-select">
+                        <option>General Update</option>
+                        <option>Lab Report Ready</option>
+                        <option>Appointment Update</option>
+                        <option>ER Alert</option>
+                        <option>Billing Issue</option>
+                    </select>
+                </div>
+
+                <!-- Priority -->
+                <div class="form-group">
+                    <label class="form-label">Priority Level</label>
+                    <div class="radio-group">
+                        <input type="radio" name="priority" id="p_normal" class="radio-input" checked>
+                        <label for="p_normal" class="radio-label">
+                            <i class="fa-solid fa-circle-info"></i> Normal
+                        </label>
+
+                        <input type="radio" name="priority" id="p_high" class="radio-input">
+                        <label for="p_high" class="radio-label" style="color:var(--amber)">
+                            <i class="fa-solid fa-triangle-exclamation"></i> High
+                        </label>
+
+                        <input type="radio" name="priority" id="p_urgent" class="radio-input">
+                        <label for="p_urgent" class="radio-label urgent">
+                            <i class="fa-solid fa-bolt"></i> Urgent
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Message details -->
+                <div class="form-group">
+                    <label class="form-label">Alert Title</label>
+                    <input class="form-input" type="text" placeholder="Brief subject">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Message Content</label>
+                    <textarea class="textarea-input" placeholder="Type your notification message here..."></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="sendNotification()" style="margin-top: 8px;">
+                    <i class="fa-solid fa-paper-plane"></i> Send Notification
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+
+<script>
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        document.getElementById('tab-inbox').style.display = tabId === 'inbox' ? 'block' : 'none';
+        document.getElementById('tab-compose').style.display = tabId === 'compose' ? 'block' : 'none';
+    }
+
+    function setFilter(el) {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function toggleSpecificUser(select) {
+        const inputDiv = document.getElementById('specificUserInput');
+        inputDiv.style.display = select.value === 'specific' ? 'flex' : 'none';
+    }
+
+    function viewNotif(card) {
+        if (card.classList.contains('unread')) {
+            card.classList.remove('unread');
+            card.classList.add('read');
+        }
+    }
+
+    function markAllRead() {
+        document.querySelectorAll('.notif-card.unread').forEach(card => {
+            card.classList.remove('unread');
+            card.classList.add('read');
+        });
+        alert('All notifications marked as read.');
+    }
+
+    function sendNotification() {
+        alert('Notification sent successfully!');
+        switchTab('inbox', document.querySelector('.tab-item'));
+    }
+</script>
+</body>
+</html>

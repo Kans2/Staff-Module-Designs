@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Management – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.staff-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--divider); }
+.staff-row:last-child { border-bottom: none; padding-bottom: 0; }
+.staff-row:first-child { padding-top: 0; }
+.staff-av { width: 38px; height: 38px; border-radius: 12px; background: var(--surface); color: var(--ink-2); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top-bar">
+        <a class="back-btn" href="../settings/settings.html"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title">Staff Management</span>
+        <button class="top-bar-action primary" onclick="window.location.href='../settings/add-staff.html'"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+    <div style="padding: 12px 16px 0; flex-shrink: 0;">
+        <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="search-input" type="text" placeholder="Search staff...">
+        </div>
+        <div class="filter-row" style="margin-top: 10px;">
+            <span class="filter-chip active">All</span>
+            <span class="filter-chip">Nurses</span>
+            <span class="filter-chip">Reception</span>
+            <span class="filter-chip">Admins</span>
+            <span class="filter-chip">Pharmacy</span>
+        </div>
+    </div>
+
+    <div class="scroll-area">
+        <div class="card view-enter">
+            <div class="staff-row">
+                <div class="staff-av" style="background:var(--blue-bg);color:var(--blue)">KN</div>
+                <div style="flex:1;">
+                    <div style="font-size:0.85rem; font-weight:800; color:var(--ink)">Kavitha Nair</div>
+                    <div style="font-size:0.65rem; color:var(--ink-3)">System Admin • Full Access</div>
+                </div>
+                <button class="btn btn-sm btn-secondary" onclick="window.location.href='../settings/add-staff.html?edit=true'"><i class="fa-solid fa-pen"></i></button>
+            </div>
+
+            <div class="staff-row">
+                <div class="staff-av" style="background:var(--purple-bg);color:var(--purple)">RM</div>
+                <div style="flex:1;">
+                    <div style="font-size:0.85rem; font-weight:800; color:var(--ink)">Ramesh M.</div>
+                    <div style="font-size:0.65rem; color:var(--ink-3)">Pharmacy Manager • Dept Access</div>
+                </div>
+                <button class="btn btn-sm btn-secondary" onclick="window.location.href='../settings/add-staff.html?edit=true'"><i class="fa-solid fa-pen"></i></button>
+            </div>
+
+            <div class="staff-row">
+                <div class="staff-av" style="background:var(--amber-bg);color:var(--amber)">SJ</div>
+                <div style="flex:1;">
+                    <div style="font-size:0.85rem; font-weight:800; color:var(--ink)">Sneha Joseph</div>
+                    <div style="font-size:0.65rem; color:var(--ink-3)">Head Nurse • Clinical Access</div>
+                </div>
+                <button class="btn btn-sm btn-secondary" onclick="window.location.href='../settings/add-staff.html?edit=true'"><i class="fa-solid fa-pen"></i></button>
+            </div>
+
+            <div class="staff-row">
+                <div class="staff-av" style="background:var(--teal-bg);color:var(--teal)">VK</div>
+                <div style="flex:1;">
+                    <div style="font-size:0.85rem; font-weight:800; color:var(--ink)">Vignesh K.</div>
+                    <div style="font-size:0.65rem; color:var(--ink-3)">Receptionist • Frontdesk Access</div>
+                </div>
+                <button class="btn btn-sm btn-secondary" onclick="window.location.href='../settings/add-staff.html?edit=true'"><i class="fa-solid fa-pen"></i></button>
+            </div>
+        </div>
+    <nav class="bottom-nav">
+        <a class="nav-item" href="../dashboard/staff-dashboard.html"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-text">Home</span></a>
+        <a class="nav-item" href="../appointments/appointments.html"><div class="nav-icon"><i class="fa-regular fa-calendar-check"></i></div><span class="nav-text">Appts</span></a>
+        <a class="nav-item" href="../patients/patients.html"><div class="nav-icon"><i class="fa-solid fa-users"></i></div><span class="nav-text">Patients</span></a>
+        <a class="nav-item" href="../billing/billing.html"><div class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="nav-text">Billing</span></a>
+        <a class="nav-item active" href="../settings/settings.html"><div class="nav-icon"><i class="fa-solid fa-sliders"></i></div><span class="nav-text">More</span></a>
+    </nav>
+</div>
+</body>
+</html>

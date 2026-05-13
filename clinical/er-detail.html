@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ER Detail – MiracleDoc</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* ER Detail Specific */
+.er-header {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    padding: 24px 20px; border-radius: 0 0 var(--r-xl) var(--r-xl);
+    color: #fff; box-shadow: 0 4px 20px rgba(220,38,38,0.2);
+}
+.er-status-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.er-time { font-size: 0.75rem; font-weight: 600; opacity: 0.8; }
+.er-pat-name { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 4px; }
+.er-pat-meta { font-size: 0.8rem; font-weight: 500; opacity: 0.9; }
+
+.er-card { background: var(--card); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); margin-bottom: 16px; border: 1px solid var(--divider); }
+.er-label { font-size: 0.7rem; font-weight: 700; color: var(--ink-3); text-transform: uppercase; margin-bottom: 6px; }
+.er-val { font-size: 0.9rem; font-weight: 800; color: var(--ink); }
+
+.vitals-grid-er { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.v-box { background: var(--surface); padding: 10px; border-radius: 10px; text-align: center; border-bottom: 2px solid var(--red); }
+.v-lbl { font-size: 0.6rem; font-weight: 800; color: var(--ink-3); text-transform: uppercase; }
+.v-val { font-size: 1.1rem; font-weight: 900; color: var(--ink); margin-top: 2px; }
+
+.action-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); padding: 12px 16px 24px; display: flex; gap: 10px; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); z-index: 100; }
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="top-bar" style="background: #dc2626; padding-bottom: 10px;">
+        <a class="back-btn" href="../clinical/emergency.html" style="background: rgba(255,255,255,0.2); color: #fff; box-shadow: none;"><i class="fa-solid fa-arrow-left"></i></a>
+        <span class="top-bar-title" style="color: #fff;">ER Visit Info</span>
+    </div>
+
+    <!-- Tab Bar -->
+    <div style="padding: 12px 16px 0; flex-shrink: 0;">
+        <div class="h-scroll tab-bar">
+            <button class="tab-item active" onclick="switchTab('vitals', this)" style="flex:none; padding:9px 12px;">Vitals</button>
+            <button class="tab-item" onclick="switchTab('assess', this)" style="flex:none; padding:9px 12px;">Assessments</button>
+            <button class="tab-item" onclick="switchTab('treatments', this)" style="flex:none; padding:9px 12px;">Treatments</button>
+            <button class="tab-item" onclick="switchTab('lab', this)" style="flex:none; padding:9px 12px;">Lab</button>
+            <button class="tab-item" onclick="switchTab('bill', this)" style="flex:none; padding:9px 12px;">Bill</button>
+        </div>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area" style="padding-bottom: 100px;">
+        
+        <div class="er-header view-enter">
+            <div class="er-status-row">
+                <span class="badge" style="background: #fff; color: #dc2626;"><i class="fa-solid fa-circle" style="font-size:0.4rem"></i> Critical</span>
+                <span class="er-time">Arrived: 08:14 AM</span>
+            </div>
+            <div class="er-pat-name">Jayanthi S.</div>
+            <div class="er-pat-meta">ID: ER-2024-001 • 45 yrs Female</div>
+        </div>
+
+        <div class="er-card view-enter" style="animation-delay: 0.05s; margin-top: 16px;">
+            <div class="er-label">Chief Complaint</div>
+            <div class="er-val" style="color: var(--red);">Severe Chest Pain</div>
+            
+            <div style="margin-top: 16px;" class="er-label">Attending Doctor</div>
+            <div class="er-val">Dr. Nair (Emergency Medicine)</div>
+        </div>
+
+        <!-- VITALS TAB -->
+        <div id="tab-vitals" class="view-enter" style="animation-delay: 0.1s;">
+            <div class="er-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="er-label" style="margin:0;">Latest Vitals</div>
+                    <button class="btn btn-sm btn-secondary" style="font-size:0.6rem; padding:4px 8px;" onclick="alert('Record vitals')"><i class="fa-solid fa-plus"></i> Record</button>
+                </div>
+                <div class="vitals-grid-er">
+                    <div class="v-box">
+                        <div class="v-lbl">BP</div>
+                        <div class="v-val" style="color:var(--red);">160/100</div>
+                    </div>
+                    <div class="v-box">
+                        <div class="v-lbl">HR</div>
+                        <div class="v-val">98</div>
+                    </div>
+                    <div class="v-box">
+                        <div class="v-lbl">Temp</div>
+                        <div class="v-val">37.2</div>
+                    </div>
+                    <div class="v-box">
+                        <div class="v-lbl">O2</div>
+                        <div class="v-val" style="color:var(--red);">91%</div>
+                    </div>
+                </div>
+                <div style="margin-top: 12px; font-size: 0.7rem; color: var(--ink-3); text-align: center; text-decoration: underline; cursor: pointer;" onclick="alert('View Vitals History Table')">View Vitals History Table</div>
+            </div>
+        </div>
+
+        <!-- ASSESSMENTS TAB -->
+        <div id="tab-assess" class="view-enter" style="display:none; animation-delay: 0.1s;">
+            <div class="er-card">
+                <div class="er-label">Doctor's Assessment (View Only)</div>
+                <div style="margin-top: 8px; font-size: 0.8rem; color: var(--ink-2); line-height: 1.5;">
+                    Patient presents with acute chest pain radiating to left arm. Suspected myocardial infarction. ECG requested urgently.
+                </div>
+                <div style="margin-top: 12px; font-size: 0.65rem; color: var(--ink-3);"><i class="fa-solid fa-user-doctor"></i> Dr. Nair • 08:18 AM</div>
+            </div>
+        </div>
+
+        <!-- TREATMENTS TAB -->
+        <div id="tab-treatments" class="view-enter" style="display:none; animation-delay: 0.1s;">
+            <div class="er-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+                    <div class="er-label" style="margin:0;">Treatments & Meds</div>
+                    <button class="btn btn-sm btn-secondary" style="font-size:0.6rem; padding:4px 8px;" onclick="alert('Add Treatment')"><i class="fa-solid fa-plus"></i> Add</button>
+                </div>
+                
+                <div class="list-row" style="padding: 8px 0;">
+                    <div style="width:32px;height:32px;border-radius:8px;background:var(--red-bg);color:var(--red);display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-syringe"></i></div>
+                    <div style="flex:1;">
+                        <div style="font-size:0.8rem;font-weight:700;">Aspirin 300mg Stat</div>
+                        <div style="font-size:0.6rem;color:var(--ink-3);">Administered at 08:20 AM</div>
+                    </div>
+                    <span class="badge badge-green"><i class="fa-solid fa-check"></i> Done</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAB TAB -->
+        <div id="tab-lab" class="view-enter" style="display:none; animation-delay: 0.1s;">
+            <div class="er-card">
+                <div class="er-label" style="margin-bottom: 12px;">Lab Orders</div>
+                <div class="list-row" style="padding: 8px 0;">
+                    <div style="width:32px;height:32px;border-radius:8px;background:var(--amber-bg);color:var(--amber);display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-flask"></i></div>
+                    <div style="flex:1;">
+                        <div style="font-size:0.8rem;font-weight:700;">ECG - 12 Lead</div>
+                        <div style="font-size:0.6rem;color:var(--ink-3);">Ordered by Dr. Nair</div>
+                    </div>
+                    <button class="btn btn-sm btn-ghost" style="color:var(--teal);border-color:var(--teal);" onclick="alert('Sample Collected')">Collect</button>
+                </div>
+                <div style="margin-top: 12px; text-align: center;">
+                    <button class="btn btn-sm btn-secondary" onclick="alert('Upload Results')"><i class="fa-solid fa-upload"></i> Upload Results</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BILL TAB -->
+        <div id="tab-bill" class="view-enter" style="display:none; animation-delay: 0.1s;">
+            <div class="er-card">
+                <div class="er-label" style="margin-bottom: 12px;">ER Bill (Ongoing)</div>
+                <div style="display:flex; justify-content:space-between; margin-bottom: 4px;">
+                    <span style="font-size:0.8rem; color:var(--ink-2)">Consultation</span>
+                    <span style="font-size:0.8rem; font-weight:700;">₹ 1,500</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom: 4px;">
+                    <span style="font-size:0.8rem; color:var(--ink-2)">ECG</span>
+                    <span style="font-size:0.8rem; font-weight:700;">₹ 400</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-top: 1px solid var(--divider); padding-top: 8px; margin-top: 8px;">
+                    <span style="font-size:0.8rem; font-weight:800;">Running Total</span>
+                    <span style="font-size:1rem; font-weight:900; color:var(--green)">₹ 1,900</span>
+                </div>
+                <div style="margin-top: 12px; display:flex; gap:8px;">
+                    <button class="btn btn-sm btn-secondary" style="flex:1" onclick="alert('Add / Remove Line Items')">Edit Items</button>
+                    <button class="btn btn-sm btn-primary" style="flex:1" onclick="alert('Generate ER Bill & Collect Payment')">Collect Payment</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['vitals', 'assess', 'treatments', 'lab', 'bill'].forEach(tab => {
+            document.getElementById('tab-' + tab).style.display = tab === tabId ? 'block' : 'none';
+        });
+    }
+</script>
+</body>
+</html>
