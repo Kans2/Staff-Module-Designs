@@ -492,7 +492,7 @@ html, body {
 
 /* ── Modal Sheet ── */
 .sheet-overlay {
-    position: fixed;
+    position: absolute;
     inset: 0;
     background: rgba(0,0,0,0.4);
     z-index: 200;
